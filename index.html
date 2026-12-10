@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>AGIIT. — A Good Idea In Theory · Koreatown LA (concept)</title>
+<meta name="claude:search" content="Unofficial website concept for a Koreatown bagel, coffee and matcha cafe. Visitors build an open-faced half bagel by tapping ingredients that fly onto the plate, browse the house halves and color-shifting drinks, and try a demo order with drink pairings. Minimal paper-white design with large type and photographic food cutouts.">
+<meta name="description" content="Unofficial website concept for AGIIT., a bagel, coffee and matcha cafe at 3956 W 6th St, Koreatown, Los Angeles.">
+<meta name="theme-color" content="#f6f5f1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="popup.css">
+<!--
+  Asset provenance: every photo and cutout in img/ was generated for this concept with Higgsfield
+  (GPT Image 2.6, Dec 2026). None are AGIIT's photos. Icons: inline SVG.
+  Motion: GSAP 3.12.5 + ScrollTrigger, Lenis 1.1.13 (sole smooth-scroll engine). No Three.js.
+-->
+</head>
+<body>
+<p class="concept-bar">Unofficial concept by Lumera Creative · Not AGIIT’s website · Ordering is a demo, nothing is sent</p>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <a class="mark" href="#top" aria-label="AGIIT. home">AGIIT<span>.</span></a>
+  <a class="crowd" href="#come-by" data-crowd data-level="0">
+    <span class="crowd-dot" aria-hidden="true"></span>
+    <span class="crowd-state">Checking the line</span>
+    <span class="crowd-gauge" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+    <span class="crowd-wait"></span>
+  </a>
+  <nav class="nav" aria-label="Main">
+    <a href="#halves">Menu</a>
+    <a href="#come-by">Hours &amp; map</a>
+  </nav>
+  <button class="cart-btn" type="button" data-open-cart>
+    Order now <span class="count" data-count hidden>0</span>
+  </button>
+</header>
+
+<main id="main">
+
+<!-- HERO: the name -->
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <h1 class="acro" id="hero-title" aria-label="AGIIT. A Good Idea In Theory.">
+    <span class="l" aria-hidden="true"><span class="ch"><span>A</span></span><span class="wd">A</span></span>
+    <span class="l" aria-hidden="true"><span class="ch"><span>G</span></span><span class="wd">Good</span></span>
+    <span class="l" aria-hidden="true"><span class="ch"><span>I</span></span><span class="wd">Idea</span></span>
+    <span class="l" aria-hidden="true"><span class="ch"><span>I</span></span><span class="wd">In</span></span>
+    <span class="l" aria-hidden="true"><span class="ch"><span>T</span></span><span class="wd">Theory</span></span>
+    <span class="l dot" aria-hidden="true"><span class="ch"><span>.</span></span><span class="wd">&nbsp;</span></span>
+  </h1>
+  <div class="hero-meta">
+    <p class="hero-lede">Open-faced half bagels, coffee and matcha on 6th&nbsp;Street in Koreatown. Up early every day, and open till 11 Thursday to Saturday.</p>
+    <div class="hero-ctas">
+      <a class="btn ink" href="#counter">Build your half</a>
+      <button class="btn line" type="button" data-open-cart>Order now</button>
+    </div>
+  </div>
+  <p class="hero-note" data-opening-note>Grand opening Saturday 12.12 at 8am. Buy one bagel, get one free for the first 50 customers.</p>
+  <figure class="hero-photo">
+    <picture>
+      <source media="(max-width:760px)" srcset="img/hero-m.webp" width="1120" height="1400">
+      <img src="img/hero-lineup.webp" width="2400" height="1029" alt="Six open-faced half bagels in a row on a steel tray: B.T.B, ham, spicy tuna, mustard carrot, persimmon and pecan grape" fetchpriority="high">
+    </picture>
+    <figcaption>Concept image</figcaption>
+  </figure>
+</section>
+
+<!-- THE COUNTER: builder -->
+<section class="counter" id="counter" aria-labelledby="counter-title">
+  <div class="counter-copy">
+    <h2 id="counter-title" class="split">Build your half.</h2>
+    <p class="lede">Pick a spread, stack it up, then order ahead or bring it to the counter on 6th&nbsp;Street.</p>
+    <div class="presets" role="group" aria-label="Start from a house half">
+      <span>Start from</span>
+      <button type="button" data-preset="btb">B.T.B</button>
+      <button type="button" data-preset="ham">Ham</button>
+      <button type="button" data-preset="persimmon">Persimmon</button>
+      <button type="button" data-preset="pecan">Pecan Grape</button>
+      <button type="button" data-preset="tuna">Spicy Tuna</button>
+      <button type="button" data-preset="carrot">Mustard Carrot</button>
+    </div>
+  </div>
+
+  <div class="stage" aria-hidden="true">
+    <div class="plate" data-plate>
+      <img decoding="async" class="layer base" src="img/cut/bagel.webp" width="768" height="768" alt="">
+    </div>
+    <p class="hint" data-hint>Tap an ingredient below</p>
+  </div>
+
+  <aside class="ticket" aria-live="polite" aria-label="Your half">
+    <p class="ticket-name" data-build-name>An empty half</p>
+    <ol class="ticket-list" data-build-list><li class="empty">Nothing on it yet.</li></ol>
+    <div class="ticket-actions">
+      <button class="btn ink" type="button" data-add-build disabled>Order now</button>
+      <button class="btn line" type="button" data-walkin disabled>Bring it to the counter</button>
+    </div>
+    <div class="pair" data-pair hidden>
+      <p class="pair-head"><strong>Added to your order.</strong> Here’s what goes well with that:</p>
+      <ul class="pair-list" data-pair-list></ul>
+      <div class="pair-actions">
+        <button class="btn ink" type="button" data-pair-checkout>Checkout</button>
+        <button class="btn line" type="button" data-pair-back>Keep building</button>
+      </div>
+    </div>
+    <button class="clear" type="button" data-clear disabled>Start over</button>
+    <p class="fine">Concept feature: AGIIT serves eight set halves today. Build-your-own is a proposal, using only toppings already on their menu.</p>
+  </aside>
+
+  <div class="rail" data-rail data-lenis-prevent>
+    <div class="rail-inner" role="group" aria-label="Ingredients" data-ingredients></div>
+    <noscript><p class="fine">Turn on JavaScript to build your half, or pick a house half below.</p></noscript>
+  </div>
+</section>
+
+<!-- HOUSE HALVES -->
+<section class="board" id="halves" aria-labelledby="halves-title">
+  <div class="board-head">
+    <h2 id="halves-title" class="split">The house halves.</h2>
+    <p>Eight on the board, open-faced and loaded to the edge. These are the six people keep writing about. Tap one; ask at the counter for the other two.</p>
+  </div>
+  <div class="board-track" data-board>
+    <div class="board-stage">
+      <p class="board-word" data-board-word aria-hidden="true">B.T.B</p>
+      <div class="board-plate" data-board-plate aria-hidden="true"><img decoding="async" class="layer base" src="img/cut/bagel.webp" width="768" height="768" alt=""></div>
+      <ol class="board-dishes">
+        <li class="dish" data-dish="btb">
+          <figure class="dish-photo"><img decoding="async" src="img/btb.webp" width="1120" height="1400" loading="lazy" alt="B.T.B half bagel: pesto, mozzarella, tomato and arugula"><figcaption>How it’s served</figcaption></figure>
+          <div class="dish-copy">
+            <h3>B.T.B <small>Most ordered</small></h3>
+            <p>Basil Tomato Bagel. Pesto, fresh mozzarella, ripe tomato and a handful of arugula.</p>
+            <div class="dish-actions">
+              <button type="button" class="btn ink" data-order="btb">Add to order</button>
+              <a class="try" href="?build=btb#counter" data-try="btb">Make it your own</a>
+            </div>
+          </div>
+        </li>
+        <li class="dish" data-dish="persimmon">
+          <figure class="dish-photo"><img decoding="async" src="img/persimmon.webp" width="1120" height="1400" loading="lazy" alt="Persimmon half bagel with walnut crumble and honey"><figcaption>How it’s served</figcaption></figure>
+          <div class="dish-copy">
+            <h3>Persimmon <small>Seasonal</small></h3>
+            <p>House cream cheese, fuyu persimmon, roasted walnut crumble and a honey drizzle.</p>
+            <div class="dish-actions">
+              <button type="button" class="btn ink" data-order="persimmon">Add to order</button>
+              <a class="try" href="?build=persimmon#counter" data-try="persimmon">Make it your own</a>
+            </div>
+          </div>
+        </li>
+        <li class="dish" data-dish="ham">
+          <figure class="dish-photo"><img decoding="async" src="img/ham.webp" width="1120" height="1400" loading="lazy" alt="Ham half bagel with goat cheese, walnut crumble and arugula"><figcaption>How it’s served</figcaption></figure>
+          <div class="dish-copy">
+            <h3>Ham</h3>
+            <p>Ham and goat cheese with walnut crumble and arugula.</p>
+            <div class="dish-actions">
+              <button type="button" class="btn ink" data-order="ham">Add to order</button>
+              <a class="try" href="?build=ham#counter" data-try="ham">Make it your own</a>
+            </div>
+          </div>
+        </li>
+        <li class="dish" data-dish="pecan">
+          <figure class="dish-photo"><img decoding="async" src="img/pecangrape.webp" width="1120" height="1400" loading="lazy" alt="Pecan grape half bagel"><figcaption>How it’s served</figcaption></figure>
+          <div class="dish-copy">
+            <h3>Pecan Grape</h3>
+            <p>Cream cheese, halved grapes and roasted pecans.</p>
+            <div class="dish-actions">
+              <button type="button" class="btn ink" data-order="pecan">Add to order</button>
+              <a class="try" href="?build=pecan#counter" data-try="pecan">Make it your own</a>
+            </div>
+          </div>
+        </li>
+        <li class="dish" data-dish="tuna">
+          <figure class="dish-photo"><img decoding="async" src="img/tuna.webp" width="1120" height="1400" loading="lazy" alt="Spicy tuna and masago salad on a half bagel"><figcaption>How it’s served</figcaption></figure>
+          <div class="dish-copy">
+            <h3>Spicy Tuna</h3>
+            <p>Spicy tuna-masago salad, piled high.</p>
+            <div class="dish-actions">
+              <button type="button" class="btn ink" data-order="tuna">Add to order</button>
+              <a class="try" href="?build=tuna#counter" data-try="tuna">Make it your own</a>
+            </div>
+          </div>
+        </li>
+        <li class="dish" data-dish="carrot">
+          <figure class="dish-photo"><img decoding="async" src="img/carrot.webp" width="1120" height="1400" loading="lazy" alt="Shaved carrots in mustard dressing on a half bagel"><figcaption>How it’s served</figcaption></figure>
+          <div class="dish-copy">
+            <h3>Mustard Carrot</h3>
+            <p>Shaved carrots dressed in mustard over cream cheese.</p>
+            <div class="dish-actions">
+              <button type="button" class="btn ink" data-order="carrot">Add to order</button>
+              <a class="try" href="?build=carrot#counter" data-try="carrot">Make it your own</a>
+            </div>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </div>
+  <nav class="board-nav" aria-label="House halves" data-lenis-prevent><button type="button" data-goto="0">B.T.B</button><button type="button" data-goto="1">Persimmon</button><button type="button" data-goto="2">Ham</button><button type="button" data-goto="3">Pecan Grape</button><button type="button" data-goto="4">Spicy Tuna</button><button type="button" data-goto="5">Mustard Carrot</button></nav>
+</section>
+
+<!-- DRINKS -->
+<section class="sip" id="drinks" aria-labelledby="drinks-title">
+  <div class="sip-head">
+    <h2 id="drinks-title" class="split">Something to sip.</h2>
+    <p>Eight on the bar, from the signature Do U to a tomato basil smoothie. Tap a cup.</p>
+  </div>
+  <div class="sip-stage">
+    <p class="sip-word" data-sip-word aria-hidden="true">Do U</p>
+    <img decoding="async" class="sip-cup" data-sip-cup src="img/drink/doyou.webp" width="768" height="960" alt="Iced Do U latte">
+    <div class="sip-info" aria-live="polite">
+      <h3 data-sip-name>Do U latte <small>Signature</small></h3>
+      <p data-sip-desc>The house signature, and the one Corner says to order. Ask the counter what’s in it.</p>
+      <p class="sip-pair">Try it with <button type="button" class="try" data-sip-pair>the B.T.B</button></p>
+      <button type="button" class="btn ink" data-sip-add>Add to order</button>
+    </div>
+  </div>
+  <div class="sip-shelf" role="group" aria-label="Drinks" data-lenis-prevent><button type="button" class="cup" data-sip="doyou" aria-pressed="true"><img decoding="async" src="img/drink/doyou-s.webp" width="160" height="200" alt=""><span>Do U latte</span></button><button type="button" class="cup" data-sip="krice" aria-pressed="false"><img decoding="async" src="img/drink/krice-s.webp" width="160" height="200" alt=""><span>K-Rice latte</span></button><button type="button" class="cup" data-sip="mtl" aria-pressed="false"><img decoding="async" src="img/drink/mtl-s.webp" width="160" height="200" alt=""><span>Matcha tiramisu latte</span></button><button type="button" class="cup" data-sip="hojicha" aria-pressed="false"><img decoding="async" src="img/drink/hojicha-s.webp" width="160" height="200" alt=""><span>Hojicha tiramisu latte</span></button><button type="button" class="cup" data-sip="biscoff" aria-pressed="false"><img decoding="async" src="img/drink/biscoff-s.webp" width="160" height="200" alt=""><span>Biscoff latte</span></button><button type="button" class="cup" data-sip="matcha" aria-pressed="false"><img decoding="async" src="img/drink/matcha-s.webp" width="160" height="200" alt=""><span>Matcha latte</span></button><button type="button" class="cup" data-sip="tonic" aria-pressed="false"><img decoding="async" src="img/drink/tonic-s.webp" width="160" height="200" alt=""><span>Cold brew tonic</span></button><button type="button" class="cup" data-sip="smoothie" aria-pressed="false"><img decoding="async" src="img/drink/smoothie-s.webp" width="160" height="200" alt=""><span>Tomato basil smoothie</span></button></div>
+  <p class="fine sip-fine">Pairings are our suggestions, not AGIIT’s.</p>
+</section>
+
+<!-- COME BY -->
+<section class="come-by" id="come-by" aria-labelledby="come-title">
+  <div class="come-photo">
+    <img decoding="async" src="img/evening.webp" width="1800" height="1195" loading="lazy" alt="The cafe in the evening: white walls, dark wood tables, a warm wall sconce">
+  </div>
+  <div class="come-copy">
+    <h2 id="come-title" class="split">Come by.</h2>
+    <a class="address" href="https://www.google.com/maps/search/?api=1&query=AGIIT+3956+W+6th+St+Los+Angeles+CA+90020" target="_blank" rel="noopener">
+      3956 W 6th St<br>Los Angeles, CA 90020
+      <svg class="ico" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+    </a>
+    <p class="wayfind">Look for the black AGIIT sign on 6th Street, next door to KPasa.</p>
+
+    <div class="today">
+      <p class="today-head"><strong data-open-line>Open today</strong> <span class="muted" data-crowd-line></span></p>
+      <div class="curve" data-curve role="img" aria-label="Estimated crowd by hour today"></div>
+      <p class="fine" id="crowd-note">Crowd meter is a demo estimate from typical cafe traffic. Live, it would read AGIIT’s order queue.</p>
+    </div>
+
+    <dl class="hours">
+      <div><dt>Sun – Wed</dt><dd>8am – 5pm</dd></div>
+      <div><dt>Thu – Sat</dt><dd>8am – 11pm</dd></div>
+    </dl>
+
+    <p class="curb"><strong>Curbside:</strong> choose Curbside Pickup at checkout and tell us your car (“white SUV”). Pull up out front and we’ll bring it out.</p>
+
+    <ul class="contact">
+      <li><a href="tel:+12139824391"><svg class="ico" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>(213) 982-4391</a></li>
+      <li><a href="https://www.instagram.com/agiitcoffee/" target="_blank" rel="noopener">Instagram @agiitcoffee</a></li>
+      <li><a href="https://www.threads.com/@agiitcoffee" target="_blank" rel="noopener">Threads</a></li>
+    </ul>
+  </div>
+</section>
+
+
+<!-- SOFT OPENING REVIEWS: real excerpts, credited and linked -->
+<section class="said" id="said" aria-labelledby="said-title">
+  <div class="said-head">
+    <h2 id="said-title" class="split">What the soft opening said.</h2>
+    <div class="score">
+      <p class="score-num">5.0</p>
+      <div><span class="stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg></span><p>All 15 Google reviews since the soft opening on Nov 21. <a href="https://www.google.com/maps/place/?q=place_id:ChIJiRs1KAC5woARAr3-5xZjdag" target="_blank" rel="noopener">Read them on Google Maps</a></p></div>
+    </div>
+  </div>
+
+  <figure class="said-feature">
+    <span class="rmini big" aria-hidden="true"><img src="img/cut/bagel-s.webp" width="200" height="200" alt="" loading="lazy" decoding="async"><img src="img/cut/pesto-s.webp" width="200" height="200" alt="" loading="lazy" decoding="async"><img src="img/cut/mozzarella-s.webp" width="200" height="200" alt="" loading="lazy" decoding="async"><img src="img/cut/tomato-s.webp" width="200" height="200" alt="" loading="lazy" decoding="async"><img src="img/cut/arugula-s.webp" width="200" height="200" alt="" loading="lazy" decoding="async"></span>
+    <div>
+      <blockquote><p>“The basil pesto tasted so fresh. I honestly thought a bagel this good would cost more.”</p></blockquote>
+      <figcaption><strong>C. Lee</strong>, on the B.T.B · Google review, soft opening · <span class="stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg></span></figcaption>
+      <button class="btn ink" type="button" data-order="btb">Add the B.T.B</button>
+    </div>
+  </figure>
+
+  <div class="said-grid">
+      <figure class="quote">
+        <figcaption class="quote-item"><span class="rmini" aria-hidden="true"><img src="img/cut/bagel-s.webp" width="200" height="200" alt="" loading="lazy" decoding="async"><img src="img/cut/creamcheese-s.webp" width="200" height="200" alt="" loading="lazy" decoding="async"><img src="img/cut/grape-s.webp" width="200" height="200" alt="" loading="lazy" decoding="async"><img src="img/cut/pecan-s.webp" width="200" height="200" alt="" loading="lazy" decoding="async"></span><span>Pecan Grape half</span></figcaption>
+        <blockquote><p>“I was especially pleasantly surprised to see a pecan-and-grape bagel on the menu.”</p></blockquote>
+        <div class="quote-foot"><p class="quote-who"><strong>Lucy C.</strong> <span>Google review · Nov 2026</span></p><button class="quote-add" type="button" data-order="pecan" aria-label="Add Pecan Grape half to order">Add</button></div>
+      </figure>
+      <figure class="quote">
+        <figcaption class="quote-item"><span class="rmini cup" aria-hidden="true"><img src="img/drink/hojicha-s.webp" width="160" height="200" alt="" loading="lazy" decoding="async"></span><span>Hojicha tiramisu latte</span></figcaption>
+        <blockquote><p>“The drinks are really good, I would personally recommend the hojicha tiramisu latte.”</p></blockquote>
+        <div class="quote-foot"><p class="quote-who"><strong>Isaac M.</strong> <span>Google review · Dec 2026</span></p><button class="quote-add" type="button" data-order="hojicha" aria-label="Add Hojicha tiramisu latte to order">Add</button></div>
+      </figure>
+      <figure class="quote">
+        <figcaption class="quote-item"><span class="rmini" aria-hidden="true"><img src="img/cut/bagel-s.webp" width="200" height="200" alt="" loading="lazy" decoding="async"><img src="img/cut/creamcheese-s.webp" width="200" height="200" alt="" loading="lazy" decoding="async"><img src="img/cut/persimmon-s.webp" width="200" height="200" alt="" loading="lazy" decoding="async"></span><span>The halves</span></figcaption>
+        <blockquote><p>“The bagels are incredible, reasonably priced, and are presented so beautifully.”</p></blockquote>
+        <div class="quote-foot"><p class="quote-who"><strong>Tyler H.</strong> <span>Google review · Dec 2026</span></p></div>
+      </figure>
+      <figure class="quote">
+        <figcaption class="quote-item"><span class="rmini cup" aria-hidden="true"><img src="img/drink/doyou-s.webp" width="160" height="200" alt="" loading="lazy" decoding="async"></span><span>Do U latte</span></figcaption>
+        <blockquote><p>“The atmosphere and drinks were great~ (I recommend the Do U latte).”</p></blockquote>
+        <div class="quote-foot"><p class="quote-who"><strong>Yunha K. · translated from Korean</strong> <span>Google review · Dec 2026</span></p><button class="quote-add" type="button" data-order="doyou" aria-label="Add Do U latte to order">Add</button></div>
+      </figure>
+      <figure class="quote">
+        <figcaption class="quote-item"><span class="rmini cup" aria-hidden="true"><img src="img/drink/matcha-s.webp" width="160" height="200" alt="" loading="lazy" decoding="async"></span><span>Matcha</span></figcaption>
+        <blockquote><p>“Had the best bagel and matcha! Staff are very friendly and accommodating.”</p></blockquote>
+        <div class="quote-foot"><p class="quote-who"><strong>Natalia M.</strong> <span>Google review · Dec 2026</span></p><button class="quote-add" type="button" data-order="matcha" aria-label="Add Matcha to order">Add</button></div>
+      </figure>
+      <figure class="quote">
+        <figcaption class="quote-item"><span class="rmini room" aria-hidden="true"><img src="img/evening.webp" width="1800" height="1195" alt="" loading="lazy" decoding="async"></span><span>The room</span></figcaption>
+        <blockquote><p>“High ceilings looking cool with so many seats (and so many outlets)!”</p></blockquote>
+        <div class="quote-foot"><p class="quote-who"><strong>goim k.</strong> <span>Google review · Dec 2026</span></p></div>
+      </figure>
+  </div>
+
+  <p class="said-corner"><span>Corner’s pick</span> “The Do U latte, and the pecan-and-grape bagel if you want to see what they’re doing with the menu.”</p>
+  <p class="said-fine">Short excerpts from public reviews on <a href="https://www.google.com/maps/place/?q=place_id:ChIJiRs1KAC5woARAr3-5xZjdag" target="_blank" rel="noopener">Google Maps</a> and <a href="https://www.corner.inc/place/pY2LKPJw2qVo" target="_blank" rel="noopener">Corner</a>, collected Dec 9, 2026. Wording unchanged; reviewers shown by first name and initial.</p>
+</section>
+</main>
+
+<footer class="foot">
+  <p class="foot-mark" aria-hidden="true">AGIIT<span>.</span></p>
+  <p class="foot-row"><span>A Good Idea In Theory. Bagels, coffee, matcha.</span><span>Unofficial website concept by Lumera Creative. Not affiliated with AGIIT. All food and interior images are generated concept images.</span></p>
+</footer>
+
+<!-- ORDER DRAWER -->
+<div class="scrim" data-scrim hidden></div>
+<aside class="drawer" data-drawer role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden data-lenis-prevent>
+  <div class="drawer-head">
+    <h2 id="drawer-title">Your order</h2>
+    <button class="icon-btn" type="button" data-close aria-label="Close order"><svg class="ico" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6m0-6-6 6"/></svg></button>
+  </div>
+  <ol class="cart" data-cart></ol>
+  <p class="cart-empty" data-cart-empty>Nothing yet. Build a half or add a house half.</p>
+  <form class="checkout" data-checkout novalidate>
+    <fieldset class="pickup">
+      <legend>Pickup</legend>
+      <label><input type="radio" name="pickup" value="counter" checked> At the counter</label>
+      <label><input type="radio" name="pickup" value="curbside"> Curbside</label>
+    </fieldset>
+    <label class="field" data-car hidden>Your car <input name="car" placeholder="e.g. white SUV" autocomplete="off"></label>
+    <label class="field">Name for the order <input name="name" required autocomplete="given-name"></label>
+    <p class="err" data-err hidden></p>
+    <button class="btn ink full" type="submit">Place order</button>
+    <p class="fine">Demo checkout. Nothing is sent or charged. Live, this hands off to AGIIT’s online ordering.</p>
+  </form>
+  <div class="done" data-done hidden>
+    <p class="done-big">Order received.</p>
+    <p data-done-text></p>
+    <p class="fine">Demo only. No order was sent.</p>
+    <button class="btn line full" type="button" data-close>Close</button>
+  </div>
+</aside>
+
+<!-- WALK-IN STUB -->
+<div class="walkin" data-walkin-modal role="dialog" aria-modal="true" aria-labelledby="walkin-title" hidden>
+  <div class="stub">
+    <p class="stub-mark">AGIIT<span>.</span></p>
+    <h2 id="walkin-title" data-stub-name>Your half</h2>
+    <ol data-stub-list></ol>
+    <p class="stub-code" data-stub-code>#0000</p>
+    <p class="stub-say">Show this at the counter. We’ll build it in front of you.</p>
+    <p class="fine">Concept feature.</p>
+    <button class="btn ink full" type="button" data-close-stub>Done</button>
+  </div>
+</div>
+
+<p class="toast" data-toast role="status" aria-live="polite"></p>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script src="app.js" defer></script>
+<script src="popup.js" defer></script>
+</body>
+</html>
