@@ -8,12 +8,14 @@ An unofficial website concept for AGIIT., a bagel, coffee and matcha café at 39
 - **Build your half.** Tap ingredients in the bottom rail and they fade onto the bagel. The ticket names your build. **Order now** then suggests drinks that pair with it.
 - **The house halves.** The six documented halves sit on a tap-to-pick stage. The section changes color for each one.
 - **Something to sip.** Eight real drinks on a shelf. Picking one changes the cup and the section color.
-- **Come by**: address, hours, curbside and a demo crowd estimate.
+- **Come by**: address, hours, a photo of the real room, a laptop-friendly note, curbside and a demo crowd estimate.
+- **Checkout (demo).** Pick counter or curbside. Curbside uses tap-to-pick car color and type, so there's nothing to type. Pay with defaults to Cash App, with AGIIT's real cashtag ($agiitla) ready to open.
 - **What the soft opening said.** Short excerpts from public Google Maps reviews and Corner, credited and linked, collected Dec 9, 2026.
 
 ## Versions
 
-- **v2** (this folder, the live site): toned down after team feedback. Toppings fade onto the bagel instead of flying in, the house halves slide in with the same small bounce as the drink cup, nothing tilts, and the generated interior photo is gone from Come by because it didn't match the real café.
+- **v3** (this folder, the live site): AGIIT's own photos. The hero, the B.T.B, Ham and Mustard Carrot halves and the Come by interior now use AGIIT's real photos, upscaled or retouched with AI. Curbside checkout is tap-to-pick, and Cash App is preloaded. Animation stays as simple as v2: the bounce is only for picking a drink or a house half.
+- **v2** is kept in [`v2/`](v2/) (served at `/v2/`) and as the `v2` tag: toned down after team feedback, with toppings that fade instead of flying in and no generated interior photo.
 - **v1** is kept as-is in [`v1/`](v1/) (served at `/v1/`), on the `v1` branch, and as the `v1` tag.
 
 ## Run it
@@ -32,4 +34,4 @@ GSAP 3.12 with ScrollTrigger, loaded from CDNs. Scrolling is the browser's own (
 
 ## Images
 
-The food and drink images were generated with Higgsfield (GPT Image 2.6) and are labeled "Concept image". They are not photos of AGIIT's food. The menu items and drinks follow AGIIT's public menu as reported by The Infatuation, Korea Daily, Corner and Instagram.
+Photos in `img/real/` are AGIIT's own, used with the owner's permission: food, tray and storefront shots from @agiitcoffee on Instagram (upscaled with Higgsfield), and the interior from AGIIT's own Google Maps uploads (relit and tidied with Higgsfield, with the room left as it is). They're credited on the page. Every other food and drink image was generated with Higgsfield (GPT Image 2.6) and is labeled "Concept image"; those are not photos of AGIIT's food. The menu items and drinks follow AGIIT's public menu as reported by The Infatuation, Korea Daily, Corner and Instagram.
