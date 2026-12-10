@@ -115,10 +115,10 @@
   function zFor(id) { return CAT_Z[ING[id].cat] + layers.indexOf(id); }
 
   function fly(img, chip, dir) {
-    // v2: no flying or bouncing. A topping simply fades onto the bagel, and fades off when removed.
+    // v3: a small drop-and-settle, the same back.out bounce as the drink cup. No flying across the screen.
     if (!G) return Promise.resolve();
     return new Promise(res => {
-      if (dir === 'in') G.fromTo(img, { opacity: 0 }, { opacity: 1, duration: .22, ease: 'power1.out', onComplete: res });
+      if (dir === 'in') G.fromTo(img, { y: -36, scale: .96, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: .5, ease: 'back.out(1.6)', clearProps: 'transform', onComplete: res });
       else G.to(img, { opacity: 0, duration: .16, ease: 'power1.in', onComplete: res });
     });
   }
@@ -369,7 +369,9 @@
       prev?.classList.remove('on');
       set.classList.add('on');
       if (!G || !animate) return;
-      G.fromTo([set, '[data-board-word]'], { opacity: 0 }, { opacity: 1, duration: .3, ease: 'power1.out' });
+      // same entrance as the drink cup: slide in from the side it came from and settle with a small bounce
+      G.fromTo(set, { x: 60 * dir, y: 24, opacity: 0 }, { x: 0, y: 0, opacity: 1, duration: .6, ease: 'back.out(1.5)', clearProps: 'transform' });
+      G.fromTo('[data-board-word]', { opacity: 0 }, { opacity: 1, duration: .4, ease: 'power3.out' });
       G.fromTo($$('.dish-photo, h3, p, .dish-actions', dishes[i]), { opacity: 0 }, { opacity: 1, duration: .3, ease: 'power1.out' });
     };
     // wait (briefly) for the layers to be decoded so they drop in whole
