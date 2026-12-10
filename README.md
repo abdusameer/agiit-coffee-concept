@@ -5,7 +5,7 @@ An unofficial website concept for AGIIT., a bagel, coffee and matcha café at 39
 ## What's in it
 
 - **Grand-opening pop-up.** It appears on load with the Sat 12.12 buy-one-get-one bagel offer.
-- **Build your half.** Tap ingredients in the bottom rail and they fly onto a bagel. The ticket names your build. **Order now** then suggests drinks that pair with it.
+- **Build your half.** Tap ingredients in the bottom rail and they fade onto the bagel. The ticket names your build. **Order now** then suggests drinks that pair with it.
 - **The house halves.** The six documented halves sit on a tap-to-pick stage. The section changes color for each one.
 - **Something to sip.** Eight real drinks on a shelf. Picking one changes the cup and the section color.
 - **Come by**: address, hours, curbside and a demo crowd estimate.
@@ -28,8 +28,8 @@ Then open http://localhost:4188/. Add `?nopop` to the address to skip the pop-up
 
 ## Stack
 
-GSAP 3.12 with ScrollTrigger, loaded from CDNs. Scrolling is the browser's own (native) scroller so it stays smooth on a busy machine; Lenis is used only for animated jumps from the nav links. The hero drift is a CSS scroll-driven animation, which run on the compositor.
+GSAP 3.12 with ScrollTrigger, loaded from CDNs. Scrolling is the browser's own (native) scroller so it stays smooth on a busy machine; Lenis is used only for animated jumps from the nav links. The hero drift is a CSS scroll-driven animation, which runs on the compositor.
 
 ## Images
 
-The food, drink and interior images were generated with Higgsfield (GPT Image 2.6) and are labeled "Concept image". They are not photos of AGIIT's food. The menu items and drinks follow AGIIT's public menu as reported by The Infatuation, Korea Daily, Corner and Instagram.
+The food and drink images were generated with Higgsfield (GPT Image 2.6) and are labeled "Concept image". They are not photos of AGIIT's food. The menu items and drinks follow AGIIT's public menu as reported by The Infatuation, Korea Daily, Corner and Instagram.
