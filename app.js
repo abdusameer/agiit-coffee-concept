@@ -115,10 +115,11 @@
   function zFor(id) { return CAT_Z[ING[id].cat] + layers.indexOf(id); }
 
   function fly(img, chip, dir) {
-    // v3: a small drop-and-settle, the same back.out bounce as the drink cup. No flying across the screen.
+    // Kept simple as in v2: a topping fades onto the bagel and fades off when removed.
+    // (The bounce is saved for picking a drink or a house half.)
     if (!G) return Promise.resolve();
     return new Promise(res => {
-      if (dir === 'in') G.fromTo(img, { y: -36, scale: .96, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: .5, ease: 'back.out(1.6)', clearProps: 'transform', onComplete: res });
+      if (dir === 'in') G.fromTo(img, { opacity: 0 }, { opacity: 1, duration: .22, ease: 'power1.out', onComplete: res });
       else G.to(img, { opacity: 0, duration: .16, ease: 'power1.in', onComplete: res });
     });
   }
@@ -462,17 +463,26 @@
 
   form.addEventListener('change', e => {
     if (e.target.name === 'pickup') $('[data-car]').hidden = e.target.value !== 'curbside';
+    if (e.target.name === 'pay') $('[data-cashapp]').hidden = e.target.value !== 'Cash App';
+    if (e.target.name === 'carcolor' || e.target.name === 'cartype') {
+      const c = form.elements.carcolor.value, t = form.elements.cartype.value;
+      $('[data-car-preview]').textContent = c && t ? `We’ll look for a ${c.toLowerCase()} ${t === 'SUV' ? 'SUV' : t.toLowerCase()}.` : (c || t ? 'Now pick the other one.' : 'Tap a color and a type.');
+      $('[data-car]').removeAttribute('aria-invalid');
+      if (c && t) $('[data-err]').hidden = true;
+    }
   });
   form.addEventListener('submit', e => {
     e.preventDefault();
     const err = $('[data-err]');
     const name = form.elements.name;
     const curb = form.elements.pickup.value === 'curbside';
-    const car = form.elements.car;
-    name.removeAttribute('aria-invalid'); car.removeAttribute('aria-invalid');
+    const carColor = form.elements.carcolor.value, carType = form.elements.cartype.value;
+    const car = { value: carColor && carType ? `${carColor.toLowerCase()} ${carType === 'SUV' ? 'SUV' : carType.toLowerCase()}` : '' };
+    const pay = form.elements.pay.value || 'Cash App';
+    name.removeAttribute('aria-invalid'); $('[data-car]').removeAttribute('aria-invalid');
     let msg = '';
     if (!name.value.trim()) { msg = 'Add a name so we can call your order.'; name.setAttribute('aria-invalid', 'true'); name.focus(); }
-    else if (curb && !car.value.trim()) { msg = 'Tell us your car so we can find you.'; car.setAttribute('aria-invalid', 'true'); car.focus(); }
+    else if (curb && !car.value) { msg = 'Pick your car’s color and type so we can find you.'; $('[data-car]').setAttribute('aria-invalid', 'true'); $('[data-car] input').focus(); }
     err.textContent = msg; err.hidden = !msg;
     if (msg) return;
     const btn = $('[type="submit"]', form);
@@ -481,8 +491,9 @@
       btn.disabled = false; btn.textContent = 'Place order';
       form.hidden = true; done.hidden = false;
       $('[data-done-text]').textContent = curb
-        ? `Thanks, ${name.value.trim()}. Pull up out front of AGIIT in your ${car.value.trim()} and we’ll bring it out.`
-        : `Thanks, ${name.value.trim()}. We’ll call your name at the counter.`;
+        ? `Thanks, ${name.value.trim()}. Pull up out front of AGIIT in your ${car.value} and we’ll bring it out. Paying with ${pay}.`
+        : `Thanks, ${name.value.trim()}. We’ll call your name at the counter. Paying with ${pay}.`;
+      $('[data-done-cash]').hidden = pay !== 'Cash App';
       cart.clear(); renderCart();
       $('[data-close]', done).focus();
     }, 700);

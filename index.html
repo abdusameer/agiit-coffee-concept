@@ -246,7 +246,7 @@
 
     <p class="curb"><strong>Laptop friendly:</strong> plenty of room to sit and work. Wi-Fi may be available, so ask at the counter.</p>
 
-    <p class="curb"><strong>Curbside:</strong> choose Curbside Pickup at checkout and tell us your car (“white SUV”). Pull up out front and we’ll bring it out.</p>
+    <p class="curb"><strong>Curbside:</strong> choose Curbside at checkout and tap your car’s color and type. Pull up out front and we’ll bring it out.</p>
 
     <ul class="contact">
       <li><a href="tel:+12139824391"><svg class="ico" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>(213) 982-4391</a></li>
@@ -334,15 +334,46 @@
       <label><input type="radio" name="pickup" value="counter" checked> At the counter</label>
       <label><input type="radio" name="pickup" value="curbside"> Curbside</label>
     </fieldset>
-    <label class="field" data-car hidden>Your car <input name="car" placeholder="e.g. white SUV" autocomplete="off"></label>
+    <div class="carpick" data-car hidden>
+    <fieldset class="chips">
+      <legend>Car color</legend>
+      <label><input type="radio" name="carcolor" value="White"><span>White</span></label>
+      <label><input type="radio" name="carcolor" value="Black"><span>Black</span></label>
+      <label><input type="radio" name="carcolor" value="Silver"><span>Silver</span></label>
+      <label><input type="radio" name="carcolor" value="Gray"><span>Gray</span></label>
+      <label><input type="radio" name="carcolor" value="Blue"><span>Blue</span></label>
+      <label><input type="radio" name="carcolor" value="Red"><span>Red</span></label>
+    </fieldset>
+    <fieldset class="chips">
+      <legend>Car type</legend>
+      <label><input type="radio" name="cartype" value="Sedan"><span>Sedan</span></label>
+      <label><input type="radio" name="cartype" value="SUV"><span>SUV</span></label>
+      <label><input type="radio" name="cartype" value="Truck"><span>Truck</span></label>
+      <label><input type="radio" name="cartype" value="Hatchback"><span>Hatchback</span></label>
+      <label><input type="radio" name="cartype" value="Van"><span>Van</span></label>
+    </fieldset>
+      <p class="carsays" data-car-preview>Tap a color and a type.</p>
+    </div>
+    <fieldset class="chips">
+      <legend>Pay with</legend>
+      <label><input type="radio" name="pay" value="Cash App" checked><span>Cash App</span></label>
+      <label><input type="radio" name="pay" value="Card"><span>Card</span></label>
+      <label><input type="radio" name="pay" value="Cash"><span>Cash</span></label>
+    </fieldset>
+    <div class="cashapp" data-cashapp>
+      <span class="cashapp-mark" aria-hidden="true">$</span>
+      <span class="cashapp-who"><strong>$agiitla</strong><small>AGIIT · Koreatown</small></span>
+      <a class="cashapp-go" href="https://cash.app/$agiitla" target="_blank" rel="noopener">Open Cash App</a>
+    </div>
     <label class="field">Name for the order <input name="name" required autocomplete="given-name"></label>
     <p class="err" data-err hidden></p>
     <button class="btn ink full" type="submit">Place order</button>
-    <p class="fine">Demo checkout. Nothing is sent or charged. Live, this hands off to AGIIT’s online ordering.</p>
+    <p class="fine">Demo checkout: your order isn’t sent anywhere. The Cash App button opens AGIIT’s real Cash App ($agiitla), so only pay once you’ve ordered at the counter.</p>
   </form>
   <div class="done" data-done hidden>
     <p class="done-big">Order received.</p>
     <p data-done-text></p>
+    <a class="cashapp-go wide" data-done-cash href="https://cash.app/$agiitla" target="_blank" rel="noopener" hidden>Pay $agiitla in Cash App</a>
     <p class="fine">Demo only. No order was sent.</p>
     <button class="btn line full" type="button" data-close>Close</button>
   </div>
