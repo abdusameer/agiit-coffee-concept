@@ -513,3 +513,20 @@ html.is-scrolling main,html.is-scrolling footer{pointer-events:none}
 .cashapp-go[hidden]{display:none}
 .pickup label{position:relative}
 .cashapp-go{text-decoration:none}
+
+/* ---------- full menu (from AGIIT's Cash App order page) */
+.menu{padding:clamp(56px,7vw,110px) var(--gut);background:var(--paper)}
+.menu-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,34ch) auto;align-items:end;gap:16px 40px;max-width:1320px;margin:0 auto clamp(28px,4vw,56px)}
+.menu h2{font:800 clamp(40px,5.4vw,80px)/.95 var(--display);letter-spacing:-.035em}
+.menu-head p{color:var(--ink-2)}
+.menu-grid{max-width:1320px;margin:0 auto;columns:3 300px;column-gap:clamp(28px,4vw,64px)}
+.menu-cat{break-inside:avoid;margin-bottom:clamp(28px,3vw,44px)}
+.menu-cat h3{font:800 13px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);padding-bottom:10px;border-bottom:2px solid var(--ink)}
+.menu-cat ul{list-style:none;margin:0;padding:0}
+.menu-cat li{padding:12px 0;border-bottom:1px solid var(--line)}
+.mi-row{display:flex;align-items:baseline;gap:12px}
+.mi-row h4{font:600 16px/1.3 var(--sans);flex:1}
+.mi-price{font:600 15px var(--sans);font-variant-numeric:tabular-nums;white-space:nowrap}
+.menu-cat li p{margin-top:4px;font-size:14px;line-height:1.45;color:var(--ink-2)}
+.menu-src{max-width:1320px;margin:8px auto 0}
+@media (max-width:760px){.menu-head{grid-template-columns:minmax(0,1fr)}.menu-head .btn{justify-self:start}}

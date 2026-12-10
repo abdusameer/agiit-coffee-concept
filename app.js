@@ -39,43 +39,44 @@
     arugula:     { name: 'Arugula',            cat: 'green' },
     goat:        { name: 'Goat cheese',        cat: 'finish' },
     walnut:      { name: 'Walnut crumble',     cat: 'finish' },
+    pistachio:   { name: 'Pistachio crumble',  cat: 'finish' },
     pecan:       { name: 'Pecans',             cat: 'finish' },
     masago:      { name: 'Masago',             cat: 'finish' },
     honey:       { name: 'Honey drizzle',      short: 'Honey', cat: 'finish' },
   };
   const CAT_Z = { spread: 10, main: 20, green: 30, finish: 40 };
   const PRESETS = {
-    btb:       { name: 'B.T.B',          layers: ['pesto', 'mozzarella', 'tomato', 'arugula'] },
-    ham:       { name: 'Ham',            layers: ['creamcheese', 'ham', 'arugula', 'goat', 'walnut'] },
-    persimmon: { name: 'Persimmon',      layers: ['creamcheese', 'persimmon', 'walnut', 'honey'] },
+    btb:       { name: 'B.T.B',          layers: ['pesto', 'tomato', 'pistachio'] },
+    ham:       { name: 'Ham',            layers: ['creamcheese', 'ham', 'arugula', 'goat'] },
+    persimmon: { name: 'Sweet Persimmon', layers: ['creamcheese', 'persimmon', 'walnut', 'honey'] },
     pecan:     { name: 'Pecan Grape',    layers: ['creamcheese', 'grape', 'pecan'] },
     tuna:      { name: 'Spicy Tuna',     layers: ['tuna', 'masago'] },
     carrot:    { name: 'Mustard Carrot', layers: ['creamcheese', 'carrot'] },
   };
   const MENU = {
-    btb: 'B.T.B half', ham: 'Ham half', persimmon: 'Persimmon half', pecan: 'Pecan Grape half',
+    btb: 'B.T.B half', ham: 'Ham half', persimmon: 'Sweet Persimmon half', pecan: 'Pecan Grape half',
     tuna: 'Spicy Tuna half', carrot: 'Mustard Carrot half',
     doyou: 'Do U latte', krice: 'K-Rice latte', mtl: 'Matcha tiramisu latte', hojicha: 'Hojicha tiramisu latte',
-    biscoff: 'Biscoff latte', matcha: 'Matcha latte', tonic: 'Cold brew tonic', smoothie: 'Tomato basil smoothie',
+    biscoff: 'Biscoff latte', matcha: 'Matcha latte', tonic: 'Red Cold Brew', smoothie: 'Basil Tomato Smoothie',
   };
   const MAX = 6;
 
   // Drinks: color is the section background when the cup is on stage. Pairings are our suggestions.
   const DRINKS = {
-    doyou:    { word: 'Do U',     tag: 'Signature', color: '#e9dccb', pair: 'btb',       desc: 'The house signature, and the one Corner says to order. Ask the counter what’s in it.' },
-    krice:    { word: 'K-Rice',   color: '#efe4cc', pair: 'ham',       desc: 'Korean roasted rice latte. Creamy, nutty, a little toasty.' },
-    mtl:      { word: 'Tiramisu', color: '#d3e3b8', pair: 'pecan',     desc: 'Matcha under a thick tiramisu cream top.' },
-    hojicha:  { word: 'Hojicha',  color: '#d8b99a', pair: 'persimmon', desc: 'Roasted green tea under a tiramisu cream top. Deep and toasty.' },
-    biscoff:  { word: 'Biscoff',  color: '#e2b47c', pair: 'carrot',    desc: 'Espresso and milk with Biscoff cookie butter. Dessert in a cup.' },
-    matcha:   { word: 'Matcha',   color: '#b9d498', pair: 'tuna',      desc: 'Straight matcha over cold milk.' },
-    tonic:    { word: 'Tonic',    color: '#f4bfae', pair: 'ham',       desc: 'Cold brew over sparkling tonic with red grapefruit. Bright and bitter.' },
-    smoothie: { word: 'Tomato',   color: '#f2a593', pair: 'btb',       desc: 'Tomato and basil, blended. Yes, really. Ask for it with the B.T.B.' },
+    doyou:    { word: 'Do U',     tag: 'Signature', color: '#e9dccb', pair: 'btb',       desc: 'The house signature. Korean-style soy milk and espresso, topped with soy cream.' },
+    krice:    { word: 'K-Rice',   color: '#efe4cc', pair: 'ham',       desc: 'Sweet milk and espresso, topped with rice cream and a Korean-style rice cookie.' },
+    mtl:      { word: 'Tiramisu', color: '#d3e3b8', pair: 'pecan',     desc: 'Ceremonial matcha and milk, topped with tiramisu cream and covered in matcha powder.' },
+    hojicha:  { word: 'Hojicha',  color: '#d8b99a', pair: 'persimmon', desc: 'Premium hojicha and milk, topped with tiramisu cream and covered in hojicha powder.' },
+    biscoff:  { word: 'Biscoff',  color: '#e2b47c', pair: 'carrot',    desc: 'Espresso and milk with Biscoff spread, topped with Biscoff cream and a cookie.' },
+    matcha:   { word: 'Matcha',   color: '#b9d498', pair: 'tuna',      desc: 'Ceremonial matcha and milk, with optional agave syrup.' },
+    tonic:    { word: 'Tonic',    color: '#f4bfae', pair: 'ham',       desc: 'Red grapefruit with sparkling tonic and the house cold brew.' },
+    smoothie: { word: 'Tomato',   color: '#f2a593', pair: 'btb',       desc: 'Fresh basil and tomato blended with water and ice. Order it with the B.T.B.' },
   };
   // What each topping pulls toward on the drinks side, for the pairing step after Order now.
   const AFFINITY = {
     persimmon: ['hojicha', 'krice', 'mtl'], honey: ['hojicha', 'krice', 'biscoff'], grape: ['mtl', 'hojicha', 'tonic'],
     pecan: ['biscoff', 'hojicha', 'krice'], walnut: ['hojicha', 'krice', 'doyou'],
-    tomato: ['smoothie', 'matcha', 'tonic'], mozzarella: ['smoothie', 'doyou'], pesto: ['smoothie', 'matcha', 'doyou'], arugula: ['tonic', 'matcha'],
+    tomato: ['smoothie', 'matcha', 'tonic'], pistachio: ['mtl', 'doyou', 'smoothie'], mozzarella: ['smoothie', 'doyou'], pesto: ['smoothie', 'matcha', 'doyou'], arugula: ['tonic', 'matcha'],
     ham: ['tonic', 'doyou', 'krice'], goat: ['tonic', 'doyou'], tuna: ['matcha', 'tonic', 'doyou'], masago: ['matcha', 'tonic'],
     carrot: ['biscoff', 'smoothie', 'tonic'], creamcheese: ['doyou', 'krice'],
   };

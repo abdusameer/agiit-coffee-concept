@@ -32,7 +32,7 @@
     <span class="crowd-wait"></span>
   </a>
   <nav class="nav" aria-label="Main">
-    <a href="#halves">Menu</a>
+    <a href="#menu">Menu</a>
     <a href="#come-by">Hours &amp; map</a>
   </nav>
   <button class="cart-btn" type="button" data-open-cart>
@@ -78,7 +78,7 @@
       <span>Start from</span>
       <button type="button" data-preset="btb">B.T.B</button>
       <button type="button" data-preset="ham">Ham</button>
-      <button type="button" data-preset="persimmon">Persimmon</button>
+      <button type="button" data-preset="persimmon">Sweet Persimmon</button>
       <button type="button" data-preset="pecan">Pecan Grape</button>
       <button type="button" data-preset="tuna">Spicy Tuna</button>
       <button type="button" data-preset="carrot">Mustard Carrot</button>
@@ -131,8 +131,8 @@
         <li class="dish" data-dish="btb">
           <figure class="dish-photo"><img decoding="async" src="img/real/btb.webp" width="600" height="750" loading="lazy" alt="AGIIT’s B.T.B half on a steel tray: pesto, sliced tomato and a crushed nut topping"><figcaption>As served · @agiitcoffee</figcaption></figure>
           <div class="dish-copy">
-            <h3>B.T.B <small>Most ordered</small></h3>
-            <p>Basil Tomato Bagel. Pesto, fresh mozzarella, ripe tomato and a handful of arugula.</p>
+            <h3>B.T.B <small>Most ordered · $6.75</small></h3>
+            <p>Basil Tomato Bagel. House basil pesto, tomato slices, pistachio crumble and red chili pepper.</p>
             <div class="dish-actions">
               <button type="button" class="btn ink" data-order="btb">Add to order</button>
               <a class="try" href="?build=btb#counter" data-try="btb">Make it your own</a>
@@ -142,8 +142,8 @@
         <li class="dish" data-dish="persimmon">
           <figure class="dish-photo"><img decoding="async" src="img/persimmon.webp" width="600" height="750" loading="lazy" alt="Persimmon half bagel with walnut crumble and honey"><figcaption>Concept image</figcaption></figure>
           <div class="dish-copy">
-            <h3>Persimmon <small>Seasonal</small></h3>
-            <p>House cream cheese, fuyu persimmon, roasted walnut crumble and a honey drizzle.</p>
+            <h3>Sweet Persimmon <small>Seasonal · $5.75</small></h3>
+            <p>House cream cheese, sweet persimmon, roasted walnut crumble, honey and dill.</p>
             <div class="dish-actions">
               <button type="button" class="btn ink" data-order="persimmon">Add to order</button>
               <a class="try" href="?build=persimmon#counter" data-try="persimmon">Make it your own</a>
@@ -153,8 +153,8 @@
         <li class="dish" data-dish="ham">
           <figure class="dish-photo"><img decoding="async" src="img/real/ham.webp" width="600" height="750" loading="lazy" alt="AGIIT’s ham half on a steel tray, piled with arugula and goat cheese"><figcaption>As served · @agiitcoffee</figcaption></figure>
           <div class="dish-copy">
-            <h3>Ham</h3>
-            <p>Ham and goat cheese with walnut crumble and arugula.</p>
+            <h3>Ham <small>$8.25</small></h3>
+            <p>Sliced ham, arugula, house cream cheese, ricotta spread, whole grain mustard and goat cheese.</p>
             <div class="dish-actions">
               <button type="button" class="btn ink" data-order="ham">Add to order</button>
               <a class="try" href="?build=ham#counter" data-try="ham">Make it your own</a>
@@ -216,8 +216,255 @@
       <button type="button" class="btn ink" data-sip-add>Add to order</button>
     </div>
   </div>
-  <div class="sip-shelf" role="group" aria-label="Drinks" data-lenis-prevent><button type="button" class="cup" data-sip="doyou" aria-pressed="true"><img decoding="async" src="img/drink/doyou-s.webp" width="160" height="200" alt=""><span>Do U latte</span></button><button type="button" class="cup" data-sip="krice" aria-pressed="false"><img decoding="async" src="img/drink/krice-s.webp" width="160" height="200" alt=""><span>K-Rice latte</span></button><button type="button" class="cup" data-sip="mtl" aria-pressed="false"><img decoding="async" src="img/drink/mtl-s.webp" width="160" height="200" alt=""><span>Matcha tiramisu latte</span></button><button type="button" class="cup" data-sip="hojicha" aria-pressed="false"><img decoding="async" src="img/drink/hojicha-s.webp" width="160" height="200" alt=""><span>Hojicha tiramisu latte</span></button><button type="button" class="cup" data-sip="biscoff" aria-pressed="false"><img decoding="async" src="img/drink/biscoff-s.webp" width="160" height="200" alt=""><span>Biscoff latte</span></button><button type="button" class="cup" data-sip="matcha" aria-pressed="false"><img decoding="async" src="img/drink/matcha-s.webp" width="160" height="200" alt=""><span>Matcha latte</span></button><button type="button" class="cup" data-sip="tonic" aria-pressed="false"><img decoding="async" src="img/drink/tonic-s.webp" width="160" height="200" alt=""><span>Cold brew tonic</span></button><button type="button" class="cup" data-sip="smoothie" aria-pressed="false"><img decoding="async" src="img/drink/smoothie-s.webp" width="160" height="200" alt=""><span>Tomato basil smoothie</span></button></div>
+  <div class="sip-shelf" role="group" aria-label="Drinks" data-lenis-prevent><button type="button" class="cup" data-sip="doyou" aria-pressed="true"><img decoding="async" src="img/drink/doyou-s.webp" width="160" height="200" alt=""><span>Do U latte</span></button><button type="button" class="cup" data-sip="krice" aria-pressed="false"><img decoding="async" src="img/drink/krice-s.webp" width="160" height="200" alt=""><span>K-Rice latte</span></button><button type="button" class="cup" data-sip="mtl" aria-pressed="false"><img decoding="async" src="img/drink/mtl-s.webp" width="160" height="200" alt=""><span>Matcha tiramisu latte</span></button><button type="button" class="cup" data-sip="hojicha" aria-pressed="false"><img decoding="async" src="img/drink/hojicha-s.webp" width="160" height="200" alt=""><span>Hojicha tiramisu latte</span></button><button type="button" class="cup" data-sip="biscoff" aria-pressed="false"><img decoding="async" src="img/drink/biscoff-s.webp" width="160" height="200" alt=""><span>Biscoff latte</span></button><button type="button" class="cup" data-sip="matcha" aria-pressed="false"><img decoding="async" src="img/drink/matcha-s.webp" width="160" height="200" alt=""><span>Matcha latte</span></button><button type="button" class="cup" data-sip="tonic" aria-pressed="false"><img decoding="async" src="img/drink/tonic-s.webp" width="160" height="200" alt=""><span>Red Cold Brew</span></button><button type="button" class="cup" data-sip="smoothie" aria-pressed="false"><img decoding="async" src="img/drink/smoothie-s.webp" width="160" height="200" alt=""><span>Basil tomato smoothie</span></button></div>
   <p class="fine sip-fine">Pairings are our suggestions, not AGIIT’s.</p>
+</section>
+
+<!-- FULL MENU: from AGIIT's Cash App order page, Dec 10 2026 (56 items) -->
+<section class="menu" id="menu" aria-labelledby="menu-title">
+  <div class="menu-head">
+    <h2 id="menu-title" class="split">The whole menu.</h2>
+    <p>Everything on AGIIT’s order page, with prices. A “+” means sizes or add-ons cost more. Some items sell out during the day.</p>
+    <a class="btn ink" href="https://cash.app/$agiitla" target="_blank" rel="noopener">Order ahead on Cash App</a>
+  </div>
+  <div class="menu-grid">
+      <div class="menu-cat">
+        <h3>Half bagels</h3>
+        <ul>
+          <li>
+            <div class="mi-row"><h4>B.T.B. (Basil Tomato Bagel)</h4><span class="mi-price">$6.75+</span></div>
+            <p>House basil pesto, tomato slice, pistachio crumble and red chili pepper.</p>
+          </li>
+          <li>
+            <div class="mi-row"><h4>Caprese Bagel</h4><span class="mi-price">$7.50+</span></div>
+            <p>House basil pesto, arugula, tomato slice, mozzarella slice and balsamic glaze.</p>
+          </li>
+          <li>
+            <div class="mi-row"><h4>Ham Bagel</h4><span class="mi-price">$8.25+</span></div>
+            <p>Sliced ham, arugula, house cream cheese, ricotta spread, whole grain mustard and goat cheese.</p>
+          </li>
+          <li>
+            <div class="mi-row"><h4>Sweet Persimmon Bagel</h4><span class="mi-price">$5.75+</span></div>
+            <p>House cream cheese, sweet persimmon, roasted walnut crumble, honey and dill.</p>
+          </li>
+          <li>
+            <div class="mi-row"><h4>Egg Tuna Bagel</h4><span class="mi-price">$5.75+</span></div>
+            <p>Steamed egg, tuna, mayo and ground pepper.</p>
+          </li>
+          <li>
+            <div class="mi-row"><h4>Jalapeño Egg Tuna Bagel</h4><span class="mi-price">$5.75+</span></div>
+            <p>Steamed egg, tuna, mayo, jalapeño, relish, ground pepper and red chili pepper.</p>
+          </li>
+          <li>
+            <div class="mi-row"><h4>Avo-Egg Bagel</h4><span class="mi-price">$7.50</span></div>
+          </li>
+          <li>
+            <div class="mi-row"><h4>The Fig Bagel</h4><span class="mi-price">$5.75</span></div>
+          </li>
+          <li>
+            <div class="mi-row"><h4>Plain Bagel with Cream Cheese</h4><span class="mi-price">$4.50+</span></div>
+          </li>
+        </ul>
+      </div>
+      <div class="menu-cat">
+        <h3>Combos</h3>
+        <ul>
+          <li>
+            <div class="mi-row"><h4>Egg Tuna Bagel Combo</h4><span class="mi-price">$8.00+</span></div>
+          </li>
+          <li>
+            <div class="mi-row"><h4>The Fig Bagel Combo</h4><span class="mi-price">$8.00</span></div>
+          </li>
+        </ul>
+      </div>
+      <div class="menu-cat">
+        <h3>Coffee</h3>
+        <ul>
+          <li>
+            <div class="mi-row"><h4>Do U Latte</h4><span class="mi-price">$7.00+</span></div>
+            <p>Korean-style soy milk and espresso, topped with soy cream.</p>
+          </li>
+          <li>
+            <div class="mi-row"><h4>K-Rice Latte</h4><span class="mi-price">$7.00</span></div>
+            <p>Sweet milk base with espresso, topped with rice cream and a Korean-style rice cookie.</p>
+          </li>
+          <li>
+            <div class="mi-row"><h4>Biscoff Latte</h4><span class="mi-price">$7.25+</span></div>
+            <p>Espresso and milk with Biscoff spread, topped with Biscoff cream and a cookie.</p>
+          </li>
+          <li>
+            <div class="mi-row"><h4>Da-bang Latte</h4><span class="mi-price">$7.00</span></div>
+            <p>Brown sugar, espresso and milk, topped with coffee cream.</p>
+          </li>
+          <li>
+            <div class="mi-row"><h4>Honey Bun Latte</h4><span class="mi-price">$6.00</span></div>
+            <p>Espresso and milk with brown sugar, white chocolate and a touch of cinnamon.</p>
+          </li>
+          <li>
+            <div class="mi-row"><h4>Black Sesame Latte</h4><span class="mi-price">$6.00–$7.00+</span></div>
+          </li>
+          <li>
+            <div class="mi-row"><h4>Einspanner</h4><span class="mi-price">$6.50–$7.50+</span></div>
+          </li>
+          <li>
+            <div class="mi-row"><h4>Red Cold Brew</h4><span class="mi-price">$7.25+</span></div>
+            <p>Red grapefruit with sparkling tonic and the house cold brew.</p>
+          </li>
+          <li>
+            <div class="mi-row"><h4>Peach Cold Brew</h4><span class="mi-price">$6.50–$7.50+</span></div>
+          </li>
+          <li>
+            <div class="mi-row"><h4>Cold Brew Latte</h4><span class="mi-price">$7.00–$8.00+</span></div>
+            <p>Milk with the house cold brew.</p>
+          </li>
+          <li>
+            <div class="mi-row"><h4>Cold Brew</h4><span class="mi-price">$6.00–$7.00</span></div>
+          </li>
+          <li>
+            <div class="mi-row"><h4>Latte</h4><span class="mi-price">$5.00–$6.00+</span></div>
+          </li>
+          <li>
+            <div class="mi-row"><h4>Cappuccino</h4><span class="mi-price">$5.25+</span></div>
+            <p>12 oz, hot.</p>
+          </li>
+          <li>
+            <div class="mi-row"><h4>Americano</h4><span class="mi-price">$4.00–$5.00+</span></div>
+          </li>
+          <li>
+            <div class="mi-row"><h4>House Coffee</h4><span class="mi-price">$2.00+</span></div>
+            <p>12 oz, hot.</p>
+          </li>
+        </ul>
+      </div>
+      <div class="menu-cat">
+        <h3>Matcha &amp; hojicha</h3>
+        <ul>
+          <li>
+            <div class="mi-row"><h4>Matcha Tiramisu Latte</h4><span class="mi-price">$8.00+</span></div>
+            <p>Ceremonial matcha and milk, topped with tiramisu cream and covered in matcha powder.</p>
+          </li>
+          <li>
+            <div class="mi-row"><h4>Hojicha Tiramisu Latte</h4><span class="mi-price">$8.00+</span></div>
+            <p>Premium hojicha and milk, topped with tiramisu cream and covered in hojicha powder.</p>
+          </li>
+          <li>
+            <div class="mi-row"><h4>Do U Matcha</h4><span class="mi-price">$7.75+</span></div>
+            <p>Korean-style soybean milk with ceremonial matcha syrup and soybean cream on top.</p>
+          </li>
+          <li>
+            <div class="mi-row"><h4>Do U Hojicha</h4><span class="mi-price">$7.75+</span></div>
+            <p>Korean-style soybean milk with premium hojicha syrup and soybean cream on top.</p>
+          </li>
+          <li>
+            <div class="mi-row"><h4>Matcha Latte</h4><span class="mi-price">$7.00–$8.00+</span></div>
+            <p>Ceremonial matcha and milk, with optional agave syrup.</p>
+          </li>
+          <li>
+            <div class="mi-row"><h4>Hojicha Latte</h4><span class="mi-price">$7.00–$8.00+</span></div>
+            <p>Premium hojicha and milk, with optional agave syrup.</p>
+          </li>
+        </ul>
+      </div>
+      <div class="menu-cat">
+        <h3>Blended</h3>
+        <ul>
+          <li>
+            <div class="mi-row"><h4>Basil Tomato Smoothie</h4><span class="mi-price">$7.50+</span></div>
+            <p>Fresh basil and tomato blended with water and ice.</p>
+          </li>
+          <li>
+            <div class="mi-row"><h4>Black Sesame Oatmeal Smoothie</h4><span class="mi-price">$7.75+</span></div>
+            <p>Black sesame and soaked oats blended with milk and ice, sweetened with condensed milk.</p>
+          </li>
+          <li>
+            <div class="mi-row"><h4>Avo-Nana Smoothie</h4><span class="mi-price">$8.25</span></div>
+            <p>Fresh avocado and banana blended with milk, ice and honey.</p>
+          </li>
+        </ul>
+      </div>
+      <div class="menu-cat">
+        <h3>Tea</h3>
+        <ul>
+          <li>
+            <div class="mi-row"><h4>Jasmine Pistachio Tea</h4><span class="mi-price">$7.00</span></div>
+          </li>
+          <li>
+            <div class="mi-row"><h4>Lime Black Tea</h4><span class="mi-price">$6.75</span></div>
+          </li>
+          <li>
+            <div class="mi-row"><h4>Passionfruit Green Tea</h4><span class="mi-price">$7.00</span></div>
+          </li>
+          <li>
+            <div class="mi-row"><h4>Earl Grey Hot Tea</h4><span class="mi-price">$4.25+</span></div>
+            <p>12 oz.</p>
+          </li>
+          <li>
+            <div class="mi-row"><h4>Black Hot Tea</h4><span class="mi-price">$4.25</span></div>
+            <p>12 oz.</p>
+          </li>
+          <li>
+            <div class="mi-row"><h4>Jasmine Hot Tea</h4><span class="mi-price">$4.25</span></div>
+            <p>12 oz.</p>
+          </li>
+        </ul>
+      </div>
+      <div class="menu-cat">
+        <h3>Pastry</h3>
+        <ul>
+          <li>
+            <div class="mi-row"><h4>Pistachio Croissant</h4><span class="mi-price">$6.00</span></div>
+          </li>
+          <li>
+            <div class="mi-row"><h4>Chocolate Twist</h4><span class="mi-price">$5.50</span></div>
+          </li>
+          <li>
+            <div class="mi-row"><h4>Blueberry Danish</h4><span class="mi-price">$5.50</span></div>
+          </li>
+          <li>
+            <div class="mi-row"><h4>Coffee Cake</h4><span class="mi-price">$5.50</span></div>
+          </li>
+          <li>
+            <div class="mi-row"><h4>K-Rice Cake</h4><span class="mi-price">$3.00</span></div>
+          </li>
+        </ul>
+      </div>
+      <div class="menu-cat">
+        <h3>Bottles &amp; juice</h3>
+        <ul>
+          <li>
+            <div class="mi-row"><h4>Pressed Greens</h4><span class="mi-price">$5.00</span></div>
+          </li>
+          <li>
+            <div class="mi-row"><h4>Pressed Tropical</h4><span class="mi-price">$5.00</span></div>
+          </li>
+          <li>
+            <div class="mi-row"><h4>Pressed Acai Berry</h4><span class="mi-price">$5.00</span></div>
+          </li>
+          <li>
+            <div class="mi-row"><h4>Pressed Strawberry</h4><span class="mi-price">$5.00</span></div>
+          </li>
+          <li>
+            <div class="mi-row"><h4>Orange Juice</h4><span class="mi-price">$4.00</span></div>
+          </li>
+          <li>
+            <div class="mi-row"><h4>Apple Juice</h4><span class="mi-price">$3.50</span></div>
+          </li>
+          <li>
+            <div class="mi-row"><h4>Coconut Water</h4><span class="mi-price">$3.00</span></div>
+          </li>
+          <li>
+            <div class="mi-row"><h4>Fiji Water</h4><span class="mi-price">$3.00</span></div>
+          </li>
+          <li>
+            <div class="mi-row"><h4>Coke</h4><span class="mi-price">$2.50</span></div>
+          </li>
+          <li>
+            <div class="mi-row"><h4>Coke Zero</h4><span class="mi-price">$2.50</span></div>
+          </li>
+        </ul>
+      </div>
+  </div>
+  <p class="fine menu-src">Prices and items from AGIIT’s Cash App order page (cash.app/$agiitla), checked Dec 10, 2026. They may change.</p>
 </section>
 
 <!-- COME BY -->
@@ -268,7 +515,7 @@
   </div>
 
   <figure class="said-feature">
-    <span class="rmini big" aria-hidden="true"><img src="img/cut/bagel-s.webp" width="200" height="200" alt="" loading="lazy" decoding="async"><img src="img/cut/pesto-s.webp" width="200" height="200" alt="" loading="lazy" decoding="async"><img src="img/cut/mozzarella-s.webp" width="200" height="200" alt="" loading="lazy" decoding="async"><img src="img/cut/tomato-s.webp" width="200" height="200" alt="" loading="lazy" decoding="async"><img src="img/cut/arugula-s.webp" width="200" height="200" alt="" loading="lazy" decoding="async"></span>
+    <span class="rmini big" aria-hidden="true"><img src="img/cut/bagel-s.webp" width="200" height="200" alt="" loading="lazy" decoding="async"><img src="img/cut/pesto-s.webp" width="200" height="200" alt="" loading="lazy" decoding="async"><img src="img/cut/tomato-s.webp" width="200" height="200" alt="" loading="lazy" decoding="async"><img src="img/cut/pistachio-s.webp" width="200" height="200" alt="" loading="lazy" decoding="async"></span>
     <div>
       <blockquote><p>“The basil pesto tasted so fresh. I honestly thought a bagel this good would cost more.”</p></blockquote>
       <figcaption><strong>C. Lee</strong>, on the B.T.B · Google review, soft opening · <span class="stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg></span></figcaption>
