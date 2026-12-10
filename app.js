@@ -369,7 +369,9 @@
       prev?.classList.remove('on');
       set.classList.add('on');
       if (!G || !animate) return;
-      G.fromTo([set, '[data-board-word]'], { opacity: 0 }, { opacity: 1, duration: .3, ease: 'power1.out' });
+      // same entrance as the drink cup: slide in from the side it came from and settle with a small bounce
+      G.fromTo(set, { x: 60 * dir, y: 24, opacity: 0 }, { x: 0, y: 0, opacity: 1, duration: .6, ease: 'back.out(1.5)', clearProps: 'transform' });
+      G.fromTo('[data-board-word]', { opacity: 0 }, { opacity: 1, duration: .4, ease: 'power3.out' });
       G.fromTo($$('.dish-photo, h3, p, .dish-actions', dishes[i]), { opacity: 0 }, { opacity: 1, duration: .3, ease: 'power1.out' });
     };
     // wait (briefly) for the layers to be decoded so they drop in whole
