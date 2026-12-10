@@ -19,6 +19,8 @@
 html{-webkit-text-size-adjust:100%}
 html.lenis,html.lenis body{height:auto}
 .lenis.lenis-stopped{overflow:hidden}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}
 body{background:var(--paper);color:var(--ink);font:400 16px/1.5 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
@@ -453,3 +455,6 @@ iconify-icon{display:inline-block;width:1em;height:1em;vertical-align:-.125em}
   .rmini.big{width:140px}
   .score-num{font-size:84px}
 }
+
+.sip-cup,.board-plate,.hero-photo img,.come-photo img{will-change:transform}
+html.is-scrolling main,html.is-scrolling footer{pointer-events:none}

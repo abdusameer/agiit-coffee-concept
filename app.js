@@ -403,6 +403,7 @@
   addEventListener('load', () => idle(() => {
     dishes.forEach((d, i) => { setFor(i); const ph = $('.dish-photo img', d); if (ph) { ph.loading = 'eager'; ph.decode?.().catch(() => {}); } });
     Object.keys(DRINKS).forEach(k => { const im = new Image(); im.src = `img/drink/${k}.webp`; im.decode?.().catch(() => {}); });
+    $$('img[loading="lazy"]').forEach((im, n) => setTimeout(() => { im.loading = 'eager'; im.decode?.().catch(() => {}); }, n * 60));
   }), { once: true });
 
   /* ------------------------------------------------------------ drinks */
@@ -651,9 +652,12 @@
 
   // Lenis: the only smooth-scroll engine
   if (window.Lenis && ST) {
-    const lenis = new window.Lenis({ lerp: 0.1, smoothWheel: true, wheelMultiplier: 0.9 });
+    const lenis = new window.Lenis({ lerp: 0.16, smoothWheel: true, wheelMultiplier: 1, syncTouch: false });
     window.__lenis = lenis;
     lenis.on('scroll', ST.update);
+    // While the page is moving, skip hover hit-testing under the pointer (it cost up to 8ms a frame)
+    const root = document.documentElement; let stillT;
+    lenis.on('scroll', () => { if (!root.classList.contains('is-scrolling')) root.classList.add('is-scrolling'); clearTimeout(stillT); stillT = setTimeout(() => root.classList.remove('is-scrolling'), 140); });
     G.ticker.add(t => lenis.raf(t * 1000));
     G.ticker.lagSmoothing(0);
     $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
@@ -675,7 +679,9 @@
   addEventListener('blur', () => intro.progress(1), { once: true });
 
   if (!ST) return;
-  ST.config({ ignoreMobileResize: true });
+  ST.config({ ignoreMobileResize: true, limitCallbacks: true });
+  // Flicking straight past a section finishes its reveal at once instead of piling animations into one frame
+  ST.defaults({ fastScrollEnd: true });
   // Builder: when it comes into view, the plate settles and the ingredients rise from the bottom.
   G.timeline({ defaults: { ease: 'power3.out' }, scrollTrigger: { trigger: '.counter', start: 'top 70%', once: true } })
     .from('.lede, .presets', { y: 14, opacity: 0, duration: .6, stagger: .08 }, .3)
