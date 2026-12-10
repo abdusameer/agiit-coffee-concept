@@ -13,7 +13,7 @@ An unofficial website concept for AGIIT., a bagel, coffee and matcha café at 39
 
 ## Versions
 
-- **v2** (this folder, the live site): toned down after team feedback. Toppings fade onto the bagel instead of flying in, the house halves switch with a quiet crossfade, nothing tilts or bounces, and the generated interior photo is gone from Come by because it didn't match the real café.
+- **v2** (this folder, the live site): toned down after team feedback. Toppings fade onto the bagel instead of flying in, the house halves slide in with the same small bounce as the drink cup, nothing tilts, and the generated interior photo is gone from Come by because it didn't match the real café.
 - **v1** is kept as-is in [`v1/`](v1/) (served at `/v1/`), on the `v1` branch, and as the `v1` tag.
 
 ## Run it
