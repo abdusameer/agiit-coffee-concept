@@ -23,7 +23,7 @@ Then open http://localhost:4188/. Add `?nopop` to the address to skip the pop-up
 
 ## Stack
 
-GSAP 3.12 with ScrollTrigger and Lenis smooth scroll, all loaded from CDNs. A scripted 10-second full-page scroll holds 60fps on desktop and phone sizes.
+GSAP 3.12 with ScrollTrigger, loaded from CDNs. Scrolling is the browser's own (native) scroller so it stays smooth on a busy machine; Lenis is used only for animated jumps from the nav links. The hero drift and the evening-photo reveal are CSS scroll-driven animations, which run on the compositor.
 
 ## Images
 

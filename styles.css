@@ -458,3 +458,13 @@ iconify-icon{display:inline-block;width:1em;height:1em;vertical-align:-.125em}
 
 .sip-cup,.board-plate,.hero-photo img,.come-photo img{will-change:transform}
 html.is-scrolling main,html.is-scrolling footer{pointer-events:none}
+
+/* scroll-linked photo motion runs on the compositor (Chrome, Edge, Safari 26+); elsewhere the photos simply sit still */
+@media (prefers-reduced-motion: no-preference){
+  @supports (animation-timeline: view()){
+    .hero-photo img{animation:hero-drift linear both;animation-timeline:scroll(root);animation-range:0 100vh}
+    .come-photo img{animation:come-in linear both;animation-timeline:view();animation-range:entry 5% cover 50%}
+  }
+}
+@keyframes hero-drift{to{translate:0 6%}}
+@keyframes come-in{from{scale:1.12;translate:0 4%}to{scale:1;translate:0 0}}

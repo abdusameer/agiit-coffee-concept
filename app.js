@@ -402,8 +402,8 @@
   const idle = cb => (window.requestIdleCallback ? requestIdleCallback(cb, { timeout: 2500 }) : setTimeout(cb, 1200));
   addEventListener('load', () => idle(() => {
     dishes.forEach((d, i) => { setFor(i); const ph = $('.dish-photo img', d); if (ph) { ph.loading = 'eager'; ph.decode?.().catch(() => {}); } });
-    Object.keys(DRINKS).forEach(k => { const im = new Image(); im.src = `img/drink/${k}.webp`; im.decode?.().catch(() => {}); });
-    $$('img[loading="lazy"]').forEach((im, n) => setTimeout(() => { im.loading = 'eager'; im.decode?.().catch(() => {}); }, n * 60));
+    Object.keys(DRINKS).forEach(k => { const im = new Image(); im.src = `img/drink/${k}.webp`; });
+    $$('img[loading="lazy"]').forEach((im, n) => setTimeout(() => { im.loading = 'eager'; }, n * 80));
   }), { once: true });
 
   /* ------------------------------------------------------------ drinks */
@@ -650,14 +650,15 @@
   const ST = window.ScrollTrigger;
   if (ST) G.registerPlugin(ST);
 
-  // Lenis: the only smooth-scroll engine
+  // Lenis is kept only for animated jumps (nav links, Make it your own) and locking scroll under the drawer.
+  // Wheel, trackpad and touch use the browser's native scrolling, which stays smooth even when the main thread is busy.
   if (window.Lenis && ST) {
-    const lenis = new window.Lenis({ lerp: 0.16, smoothWheel: true, wheelMultiplier: 1, syncTouch: false });
+    const lenis = new window.Lenis({ smoothWheel: false, syncTouch: false });
     window.__lenis = lenis;
     lenis.on('scroll', ST.update);
     // While the page is moving, skip hover hit-testing under the pointer (it cost up to 8ms a frame)
     const root = document.documentElement; let stillT;
-    lenis.on('scroll', () => { if (!root.classList.contains('is-scrolling')) root.classList.add('is-scrolling'); clearTimeout(stillT); stillT = setTimeout(() => root.classList.remove('is-scrolling'), 140); });
+    addEventListener('scroll', () => { if (!root.classList.contains('is-scrolling')) root.classList.add('is-scrolling'); clearTimeout(stillT); stillT = setTimeout(() => root.classList.remove('is-scrolling'), 140); }, { passive: true });
     G.ticker.add(t => lenis.raf(t * 1000));
     G.ticker.lagSmoothing(0);
     $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
@@ -688,7 +689,6 @@
     .from('.plate', { y: -30, scale: .94, opacity: 0, duration: .8 }, .2)
     .from('.chip', { y: 60, opacity: 0, duration: .6, stagger: .03 }, .4)
     .from('.ticket', { opacity: 0, duration: .5 }, .6);
-  G.to('.hero-photo img', { yPercent: 6, ease: 'none', force3D: true, scrollTrigger: { trigger: '.hero-photo', start: 'top top', end: 'bottom top', scrub: true } });
 
   $$('.split').forEach(el => {
     G.from($$('.w>span', el), { yPercent: 110, duration: .8, stagger: .07, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 85%', once: true } });
@@ -697,9 +697,6 @@
   G.from(sipCup, { y: 80, rotation: -6, opacity: 0, duration: .9, ease: 'back.out(1.4)', scrollTrigger: { trigger: '.sip-stage', start: 'top 75%', once: true } });
   G.from('.said-feature .rmini', { rotation: -40, scale: .7, opacity: 0, duration: 1, ease: 'back.out(1.5)', scrollTrigger: { trigger: '.said-feature', start: 'top 80%', once: true } });
   G.from('.quote', { y: 40, opacity: 0, duration: .7, stagger: .08, ease: 'power3.out', scrollTrigger: { trigger: '.said-grid', start: 'top 85%', once: true } });
-  $$('.come-photo img').forEach(img => {
-    G.fromTo(img, { scale: 1.12, yPercent: 4 }, { scale: 1, yPercent: 0, ease: 'none', force3D: true, scrollTrigger: { trigger: img, start: 'top 95%', end: 'top 45%', scrub: true } });
-  });
   addEventListener('load', () => ST.refresh());
   document.fonts?.ready.then(() => ST.refresh());
 })();
