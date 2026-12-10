@@ -8,8 +8,13 @@ An unofficial website concept for AGIIT., a bagel, coffee and matcha café at 39
 - **Build your half.** Tap ingredients in the bottom rail and they fly onto a bagel. The ticket names your build. **Order now** then suggests drinks that pair with it.
 - **The house halves.** The six documented halves sit on a tap-to-pick stage. The section changes color for each one.
 - **Something to sip.** Eight real drinks on a shelf. Picking one changes the cup and the section color.
-- **Hours & map**, with a demo crowd estimate.
+- **Come by**: address, hours, curbside and a demo crowd estimate.
 - **What the soft opening said.** Short excerpts from public Google Maps reviews and Corner, credited and linked, collected Dec 9, 2026.
+
+## Versions
+
+- **v2** (this folder, the live site): toned down after team feedback. Toppings fade onto the bagel instead of flying in, the house halves switch with a quiet crossfade, nothing tilts or bounces, and the generated interior photo is gone from Come by because it didn't match the real café.
+- **v1** is kept as-is in [`v1/`](v1/) (served at `/v1/`), on the `v1` branch, and as the `v1` tag.
 
 ## Run it
 
@@ -23,7 +28,7 @@ Then open http://localhost:4188/. Add `?nopop` to the address to skip the pop-up
 
 ## Stack
 
-GSAP 3.12 with ScrollTrigger, loaded from CDNs. Scrolling is the browser's own (native) scroller so it stays smooth on a busy machine; Lenis is used only for animated jumps from the nav links. The hero drift and the evening-photo reveal are CSS scroll-driven animations, which run on the compositor.
+GSAP 3.12 with ScrollTrigger, loaded from CDNs. Scrolling is the browser's own (native) scroller so it stays smooth on a busy machine; Lenis is used only for animated jumps from the nav links. The hero drift is a CSS scroll-driven animation, which run on the compositor.
 
 ## Images
 

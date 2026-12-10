@@ -115,24 +115,11 @@
   function zFor(id) { return CAT_Z[ING[id].cat] + layers.indexOf(id); }
 
   function fly(img, chip, dir) {
-    // Moves a layer between its ingredient chip (bottom rail) and the plate.
-    if (!G || !chip) return Promise.resolve();
-    const p = plate.getBoundingClientRect();
-    const c = chip.querySelector('img').getBoundingClientRect();
-    const dx = c.left + c.width / 2 - (p.left + p.width / 2);
-    const dy = c.top + c.height / 2 - (p.top + p.height / 2);
-    const s = c.width / p.width;
-    const rot = gsapRand(-40, 40);
+    // v2: no flying or bouncing. A topping simply fades onto the bagel, and fades off when removed.
+    if (!G) return Promise.resolve();
     return new Promise(res => {
-      if (dir === 'in') {
-        G.timeline({ onComplete: res })
-          .fromTo(img, { x: dx, y: dy, scale: s, rotation: rot - 60, opacity: 1 },
-            { x: 0, y: -p.height * 0.06, scale: 1.06, rotation: rot, duration: .55, ease: 'power3.out' })
-          .to(img, { y: 0, scale: 1, duration: .32, ease: 'back.out(2.2)' })
-          .fromTo(plate, { scale: .975 }, { scale: 1, duration: .5, ease: 'elastic.out(1,.45)' }, '<');
-      } else {
-        G.to(img, { x: dx, y: dy, scale: s, rotation: '-=60', opacity: 0, duration: .45, ease: 'power2.in', onComplete: res });
-      }
+      if (dir === 'in') G.fromTo(img, { opacity: 0 }, { opacity: 1, duration: .22, ease: 'power1.out', onComplete: res });
+      else G.to(img, { opacity: 0, duration: .16, ease: 'power1.in', onComplete: res });
     });
   }
   const gsapRand = (a, b) => a + Math.random() * (b - a);
@@ -174,7 +161,7 @@
 
   function clearAll() {
     const ids = [...layers];
-    return Promise.all(ids.map((id, i) => new Promise(r => setTimeout(r, i * 40)).then(() => removeLayer(id))));
+    return Promise.all(ids.map(id => removeLayer(id)));
   }
 
   function loadPreset(key) {
@@ -182,7 +169,7 @@
     busy = busy.then(clearAll).then(async () => {
       for (const id of PRESETS[key].layers) {
         addLayer(id);
-        await new Promise(r => setTimeout(r, G ? 220 : 0));
+        await new Promise(r => setTimeout(r, G ? 60 : 0));
       }
     });
   }
@@ -382,10 +369,8 @@
       prev?.classList.remove('on');
       set.classList.add('on');
       if (!G || !animate) return;
-      G.fromTo(imgs, { y: -60, opacity: 0, scale: 1.08 }, { y: 0, opacity: 1, scale: 1, duration: .5, stagger: .08, ease: 'back.out(1.6)', clearProps: 'transform,opacity' });
-      G.fromTo(bPlate, { rotation: -10 * dir }, { rotation: 0, duration: .9, ease: 'elastic.out(1,.5)' });
-      G.fromTo('[data-board-word]', { xPercent: -50 + 6 * dir, opacity: 0 }, { xPercent: -50, opacity: 1, duration: .6, ease: 'power3.out' });
-      G.from($$('.dish-photo, h3, p, .dish-actions', dishes[i]), { y: 16, opacity: 0, duration: .45, stagger: .05, ease: 'power3.out' });
+      G.fromTo([set, '[data-board-word]'], { opacity: 0 }, { opacity: 1, duration: .3, ease: 'power1.out' });
+      G.fromTo($$('.dish-photo, h3, p, .dish-actions', dishes[i]), { opacity: 0 }, { opacity: 1, duration: .3, ease: 'power1.out' });
     };
     // wait (briefly) for the layers to be decoded so they drop in whole
     Promise.race([Promise.all(imgs.map(m => m.decode ? m.decode().catch(() => {}) : 0)), new Promise(r => setTimeout(r, 400))]).then(go);
@@ -695,7 +680,6 @@
   });
   G.from('.cup', { y: 50, opacity: 0, duration: .6, stagger: .05, ease: 'back.out(1.6)', scrollTrigger: { trigger: '.sip-shelf', start: 'top 95%', once: true } });
   G.from(sipCup, { y: 80, rotation: -6, opacity: 0, duration: .9, ease: 'back.out(1.4)', scrollTrigger: { trigger: '.sip-stage', start: 'top 75%', once: true } });
-  G.from('.said-feature .rmini', { rotation: -40, scale: .7, opacity: 0, duration: 1, ease: 'back.out(1.5)', scrollTrigger: { trigger: '.said-feature', start: 'top 80%', once: true } });
   G.from('.quote', { y: 40, opacity: 0, duration: .7, stagger: .08, ease: 'power3.out', scrollTrigger: { trigger: '.said-grid', start: 'top 85%', once: true } });
   addEventListener('load', () => ST.refresh());
   document.fonts?.ready.then(() => ST.refresh());
