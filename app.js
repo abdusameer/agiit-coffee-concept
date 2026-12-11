@@ -61,6 +61,48 @@
     tuna: 'Spicy Egg Tuna half', carrot: 'Carrot Râpée half', eggtuna: 'Egg Tuna half', caprese: 'Caprese half',
     doyou: "Do U Latte", krice: "K-Rice Latte", biscoff: "Biscoff Latte", dabang: "Da-bang Latte", honeybun: "Honey Bun Latte", sesame: "Black Sesame Latte", einspanner: "Einspanner", tonic: "Red Cold Brew", peach: "Peach Cold Brew", cblatte: "Cold Brew Latte", coldbrew: "Cold Brew", latte: "Latte", cappuccino: "Cappuccino", americano: "Americano", housecoffee: "House Coffee", mtl: "Matcha Tiramisu Latte", hojicha: "Hojicha Tiramisu Latte", doumatcha: "Do U Matcha", douhojicha: "Do U Hojicha", matcha: "Matcha Latte", hojichalatte: "Hojicha Latte", smoothie: "Basil Tomato Smoothie", sesamesmoothie: "Black Sesame Oatmeal Smoothie", avonana: "Avo-Nana Smoothie", jaspist: "Jasmine Pistachio Tea", limeblack: "Lime Black Tea", passion: "Passionfruit Green Tea", earlgrey: "Earl Grey Hot Tea", blacktea: "Black Hot Tea", jasmine: "Jasmine Hot Tea",
   };
+  // AGIIT's Cash App order page. Cash App can't take a cart from another site, so checkout
+  // walks through each item's own Cash App page in one reused tab, then pays there.
+  const CA = 'https://cash.app/$agiitla';
+  const CA_TAB = 'agiit-cashapp';
+  const CA_ITEM = {
+    btb: 'CALI_CAESGE1HR1FNQkJSTk1aREZLMkFPWEhSMzIzMxgB',
+    ham: 'CALI_CAESGDI2TVdVUkFUS0tSQjdHNkFIWkFLTEtDVxgB',
+    persimmon: 'CALI_CAESGEtBNVVUNUhBUENXVEFVVUM1UFJHMjVKWhgB',
+    tuna: 'CALI_CAESGEhSRkZVRTVJQTNIQUNLWFFORFo1U001ShgB',
+    eggtuna: 'CALI_CAESGDVMSEtIWDZLTElQVUdDRFNFR1pGU0hPUxgB',
+    caprese: 'CALI_CAESGFlOUkJIN0xHN01NWldBWUg1SDQyRUhRTBgB',
+    doyou: 'CALI_CAESGFlPRFdDVDdOVUUySFBQN1FJSDJDREM1QxgB',
+    krice: 'CALI_CAESGEFMNEEzVU42M0dIVzY0SUo1S1FUV01WSRgB',
+    biscoff: 'CALI_CAESGEMzTlE2TU1VVkw2UEtCNEozVk5EUVJMWhgB',
+    dabang: 'CALI_CAESGFJZNFcyTFNRQkxFNUJSVVFDSDNORTRaNhgB',
+    honeybun: 'CALI_CAESGDc2R0tETzdENFFJR05SVVZTTDI2TFVSSRgB',
+    sesame: 'CALI_CAESGFdXU1hMMzM1UzM2MkdXTE1JWlBNRU5TVhgB',
+    einspanner: 'CALI_CAESGDU1M0FWSkZSTkkyUUdCQlhKNVFKSjVSSRgB',
+    tonic: 'CALI_CAESGEJYUllaTlhEUUxXR1Y2UUZZNUdRUEdKVxgB',
+    peach: 'CALI_CAESGEZKSVBWRjVMVzdLU0dBUlBCUkROSVhZRBgB',
+    cblatte: 'CALI_CAESGDZXWENHT1BBSTVHQlVKWElNNE81Uk5FRxgB',
+    coldbrew: 'CALI_CAESGDNNUU5NUFBLRlhCWUNQWEwzWFFaV0RCUhgB',
+    latte: 'CALI_CAESGEdJTElXS1RTVFJFWENRWlpNTkJBNFRSURgB',
+    cappuccino: 'CALI_CAESGENFRUE1SUU2SVpFUjNDSlk1SEhSNk9USRgB',
+    americano: 'CALI_CAESGFdENlJJUkRUUlFXT1hFU1NXN1NYNDNGTxgB',
+    housecoffee: 'CALI_CAESGDNZTFJaUFpMTUJCNE9QQVVSNkJHUFpIVRgB',
+    mtl: 'CALI_CAESGFZENlNKTFJPR01GRzZSN1EyVEhZTDJRWRgB',
+    hojicha: 'CALI_CAESGEpZVEdMVUlVRFk2NzVENVdPVlVPSFo0SBgB',
+    doumatcha: 'CALI_CAESGDRIVEVDV09ENTRSUlc3QlJYSFpWQzdOUhgB',
+    douhojicha: 'CALI_CAESGFQ0VkRWV0ZDWE41NVNLV1dWR0NZUUpTWhgB',
+    matcha: 'CALI_CAESGEZMT1JSN0JGV0IyUE5JN1UyVUlaTldESBgB',
+    hojichalatte: 'CALI_CAESGDNUM1NJMjZDQk9NR0JUVTdLUExSRE4zSBgB',
+    smoothie: 'CALI_CAESGFRYQUJIM0ZSRkVKVFVXMlZHTk5UQU5SQxgB',
+    sesamesmoothie: 'CALI_CAESGFZQSlJVWjJQUUNMTERaSDdINU5NQ1VNVhgB',
+    avonana: 'CALI_CAESGFVFUUlNTUFRSVVKM1g2UFhTVFYzR0s0MxgB',
+    jaspist: 'CALI_CAESGFVFNU9SWDY0SUVOVURHVVM2WlA2TkxLThgB',
+    limeblack: 'CALI_CAESGExKQVBBTEtOVFI3RjZCSE03RVFOMkNZQxgB',
+    passion: 'CALI_CAESGEFIUVdOQ1lEVDM2WjI2SjNVUDVQQkVVSBgB',
+    earlgrey: 'CALI_CAESGDI0R1ZEUE9LTlhTMjNDRkRXUDU3TlRaMxgB',
+    blacktea: 'CALI_CAESGFBHTTdGRFdESU81MzdOSkFXM0lKVFNGMxgB',
+    jasmine: 'CALI_CAESGFhQNlFLSE1PSkg1QTJWUEJQRENBVFdUWhgB',
+  };
   const MAX = 6;
 
   // Drinks: color is the section background when the cup is on stage. Pairings are our suggestions.
@@ -245,13 +287,20 @@
   btnClear.addEventListener('click', () => { setPreset(null); busy = busy.then(clearAll); });
 
   /* ------------------------------------------------------------ cart */
-  const cart = new Map(); // key -> {name, detail, qty}
+  // key -> {name, detail, qty, sent}. Kept in localStorage so the list survives a trip to the Cash App app.
+  const cart = new Map();
+  try { (JSON.parse(localStorage.getItem('agiit-order')) || []).forEach(([k, i]) => cart.set(k, i)); } catch (e) {}
+  const save = () => { try { localStorage.setItem('agiit-order', JSON.stringify([...cart])); } catch (e) {} };
   const countEl = $('[data-count]');
   const cartEl = $('[data-cart]');
+  const handoff = $('[data-handoff]');
+  const progressEl = $('[data-progress]');
+  const payBtn = $('[data-pay]');
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
   function addToCart(key, name, detail = '') {
     const it = cart.get(key) || { name, detail, qty: 0 };
-    it.qty++;
+    it.qty++; it.sent = false;
     cart.set(key, it);
     renderCart();
     toast(`${name} added`);
@@ -259,32 +308,52 @@
   }
 
   function renderCart() {
-    const n = [...cart.values()].reduce((s, i) => s + i.qty, 0);
+    const items = [...cart.entries()];
+    const n = items.reduce((s, [, i]) => s + i.qty, 0);
+    const linked = items.filter(([k]) => CA_ITEM[k]);
+    const sent = linked.filter(([, i]) => i.sent).length;
     countEl.hidden = !n;
     countEl.textContent = n;
     $('[data-cart-empty]').hidden = !!n;
-    $('[data-checkout] [type="submit"]').disabled = !n;
-    cartEl.innerHTML = [...cart.entries()].map(([k, i]) => `
-      <li>
-        <span class="nm">${i.name}</span>
-        ${i.detail ? `<span class="dt">${i.detail}</span>` : ''}
+    handoff.hidden = !n;
+    progressEl.textContent = !linked.length ? 'Nothing here is on Cash App yet. Order at the counter.'
+      : sent === linked.length ? 'All set. Open your Cash App cart to pay.'
+      : `${sent} of ${linked.length} added on Cash App`;
+    payBtn.hidden = !linked.length;
+    payBtn.classList.toggle('ready', !!linked.length && sent === linked.length);
+    cartEl.innerHTML = items.map(([k, i], n) => `
+      <li class="${i.sent ? 'sent' : ''}">
+        <span class="step" aria-hidden="true">${i.sent ? '✓' : n + 1}</span>
+        <span class="nm">${esc(i.name)}</span>
         <span class="qty">
-          <button type="button" data-dec="${k}" aria-label="One fewer ${i.name}">−</button>
+          <button type="button" data-dec="${esc(k)}" aria-label="One fewer ${esc(i.name)}">−</button>
           <output aria-label="Quantity">${i.qty}</output>
-          <button type="button" data-inc="${k}" aria-label="One more ${i.name}">+</button>
+          <button type="button" data-inc="${esc(k)}" aria-label="One more ${esc(i.name)}">+</button>
         </span>
+        ${i.detail ? `<span class="dt">${esc(i.detail)}</span>` : ''}
+        ${CA_ITEM[k]
+          ? `<a class="ca-add" href="${CA}/item/${CA_ITEM[k]}" target="${CA_TAB}" data-send="${esc(k)}">
+               <span>${i.sent ? 'Added on Cash App' : 'Add on Cash App'}</span>${i.qty > 1 ? `<small>Set quantity to ${i.qty}</small>` : ''}
+             </a>`
+          : `<span class="ca-counter">${k.startsWith('build:') ? 'Custom halves are made at the counter. Show this list when you order.' : 'Not on AGIIT’s Cash App menu. Order this one at the counter.'}</span>`}
       </li>`).join('');
+    save();
   }
   cartEl.addEventListener('click', e => {
+    const send = e.target.closest('[data-send]')?.dataset.send;
+    if (send) { cart.get(send).sent = true; setTimeout(renderCart, 0); return; } // let the link open first
     const inc = e.target.closest('[data-inc]')?.dataset.inc;
     const dec = e.target.closest('[data-dec]')?.dataset.dec;
     const k = inc || dec;
     if (!k) return;
     const it = cart.get(k);
     it.qty += inc ? 1 : -1;
+    it.sent = false; // quantity changed, so it needs another visit
     if (it.qty <= 0) cart.delete(k);
     renderCart();
   });
+  $('[data-clear-order]').addEventListener('click', () => { cart.clear(); renderCart(); $('[data-close]', drawer).focus(); });
+  renderCart();
 
   $$('[data-order]').forEach(b => b.addEventListener('click', () => addToCart(b.dataset.order, MENU[b.dataset.order])));
   btnAdd.addEventListener('click', () => {
@@ -486,13 +555,10 @@
   /* ------------------------------------------------------------ drawer */
   const drawer = $('[data-drawer]');
   const scrim = $('[data-scrim]');
-  const form = $('[data-checkout]');
-  const done = $('[data-done]');
   let lastFocus = null;
 
   function openDrawer() {
     lastFocus = document.activeElement;
-    form.hidden = false; done.hidden = true;
     drawer.hidden = scrim.hidden = false;
     window.__lenis?.stop();
     if (G) {
@@ -512,43 +578,6 @@
   $$('[data-close]').forEach(b => b.addEventListener('click', closeDrawer));
   scrim.addEventListener('click', closeDrawer);
 
-  form.addEventListener('change', e => {
-    if (e.target.name === 'pickup') $('[data-car]').hidden = e.target.value !== 'curbside';
-    if (e.target.name === 'pay') $('[data-cashapp]').hidden = e.target.value !== 'Cash App';
-    if (e.target.name === 'carcolor' || e.target.name === 'cartype') {
-      const c = form.elements.carcolor.value, t = form.elements.cartype.value;
-      $('[data-car-preview]').textContent = c && t ? `We’ll look for a ${c.toLowerCase()} ${t === 'SUV' ? 'SUV' : t.toLowerCase()}.` : (c || t ? 'Now pick the other one.' : 'Tap a color and a type.');
-      $('[data-car]').removeAttribute('aria-invalid');
-      if (c && t) $('[data-err]').hidden = true;
-    }
-  });
-  form.addEventListener('submit', e => {
-    e.preventDefault();
-    const err = $('[data-err]');
-    const name = form.elements.name;
-    const curb = form.elements.pickup.value === 'curbside';
-    const carColor = form.elements.carcolor.value, carType = form.elements.cartype.value;
-    const car = { value: carColor && carType ? `${carColor.toLowerCase()} ${carType === 'SUV' ? 'SUV' : carType.toLowerCase()}` : '' };
-    const pay = form.elements.pay.value || 'Cash App';
-    name.removeAttribute('aria-invalid'); $('[data-car]').removeAttribute('aria-invalid');
-    let msg = '';
-    if (!name.value.trim()) { msg = 'Add a name so we can call your order.'; name.setAttribute('aria-invalid', 'true'); name.focus(); }
-    else if (curb && !car.value) { msg = 'Pick your car’s color and type so we can find you.'; $('[data-car]').setAttribute('aria-invalid', 'true'); $('[data-car] input').focus(); }
-    err.textContent = msg; err.hidden = !msg;
-    if (msg) return;
-    const btn = $('[type="submit"]', form);
-    btn.disabled = true; btn.textContent = 'Sending…';
-    setTimeout(() => {
-      btn.disabled = false; btn.textContent = 'Place order';
-      form.hidden = true; done.hidden = false;
-      $('[data-done-text]').textContent = curb
-        ? `Thanks, ${name.value.trim()}. Pull up out front of AGIIT in your ${car.value} and we’ll bring it out. Paying with ${pay}.`
-        : `Thanks, ${name.value.trim()}. We’ll call your name at the counter. Paying with ${pay}.`;
-      $('[data-done-cash]').hidden = pay !== 'Cash App';
-      cart.clear(); renderCart();
-      $('[data-close]', done).focus();
-    }, 700);
-  });
 
   /* ------------------------------------------------------------ walk-in stub */
   const stubModal = $('[data-walkin-modal]');

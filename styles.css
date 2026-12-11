@@ -528,3 +528,25 @@ html.is-scrolling main,html.is-scrolling footer{pointer-events:none}
 
 .board-menu{font-weight:600;font-size:15px;text-underline-offset:4px;white-space:nowrap}
 .board-menu:hover{color:var(--accent)}
+
+/* Cash App hand-off: the cart doubles as a step list */
+.cart li{grid-template-columns:28px 1fr auto;align-items:center}
+.cart .step{grid-row:1;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--line);font:600 12px var(--sans);color:var(--ink-2)}
+.cart li.sent .step{background:#00d64f;color:#06210f;box-shadow:none}
+.cart .nm{grid-column:2}
+.cart .qty{grid-column:3;grid-row:1}
+.cart .dt{grid-column:2/-1}
+.ca-add,.ca-counter{grid-column:2/-1;margin-top:8px}
+.ca-add{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:0 14px;border-radius:12px;background:#f0faf3;box-shadow:inset 0 0 0 1px #c9ecd4;color:#06210f;font:600 14px var(--sans);text-decoration:none;transition:background .2s}
+.ca-add:hover{background:#e2f6e8}
+.ca-add:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.ca-add small{font:500 12px var(--sans);color:var(--ink-2)}
+.cart li.sent .ca-add{background:transparent;box-shadow:inset 0 0 0 1px var(--line);color:var(--ink-2)}
+.ca-counter{font-size:13px;color:var(--ink-2)}
+.handoff{display:flex;flex-direction:column;gap:12px;margin-top:auto}
+.handoff[hidden]{display:none}
+.handoff .cashapp{grid-template-columns:auto 1fr}
+.handoff-how{font-size:14px;line-height:1.45;color:var(--ink-2)}
+.handoff .cashapp-go.wide{margin:0;background:var(--ink);color:var(--paper)}
+.handoff .cashapp-go.wide.ready{background:#00d64f;color:#06210f}
+.linkish{background:none;border:0;padding:0;font:inherit;color:var(--ink);text-decoration:underline;text-underline-offset:2px;cursor:pointer}

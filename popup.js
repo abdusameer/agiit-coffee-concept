@@ -35,6 +35,9 @@
     else done();
   }
   function open() {
+    // Don't interrupt an order: skip if the order drawer is open or someone is mid-way through the Cash App steps.
+    let mid = false; try { mid = (JSON.parse(localStorage.getItem('agiit-order')) || []).length > 0; } catch (e) {}
+    if (mid || document.querySelector('[data-drawer]:not([hidden])')) return;
     last = document.activeElement;
     wrap.hidden = false;
     document.documentElement.style.overflow = 'hidden';
