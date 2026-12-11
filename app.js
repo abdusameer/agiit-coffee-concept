@@ -32,30 +32,30 @@
     mozzarella:  { name: 'Mozzarella',         cat: 'main' },
     tomato:      { name: 'Tomato',             cat: 'main' },
     ham:         { name: 'Ham',                cat: 'main' },
-    tuna:        { name: 'Spicy tuna',         cat: 'main' },
+    tuna:        { name: 'Egg tuna',           cat: 'main' },
     persimmon:   { name: 'Persimmon',          cat: 'main' },
-    carrot:      { name: 'Mustard carrot',     cat: 'main' },
+    carrot:      { name: 'Carrot râpée',       cat: 'main' },
     grape:       { name: 'Grapes',             cat: 'main' },
     arugula:     { name: 'Arugula',            cat: 'green' },
     goat:        { name: 'Goat cheese',        cat: 'finish' },
     walnut:      { name: 'Walnut crumble',     cat: 'finish' },
     pistachio:   { name: 'Pistachio crumble',  cat: 'finish' },
-    pecan:       { name: 'Pecans',             cat: 'finish' },
+    pecan:       { name: 'Sweet & spice pecan', cat: 'finish' },
     masago:      { name: 'Masago',             cat: 'finish' },
     honey:       { name: 'Honey drizzle',      short: 'Honey', cat: 'finish' },
   };
   const CAT_Z = { spread: 10, main: 20, green: 30, finish: 40 };
   const PRESETS = {
     btb:       { name: 'B.T.B',          layers: ['pesto', 'tomato', 'pistachio'] },
-    ham:       { name: 'Ham',            layers: ['creamcheese', 'ham', 'arugula', 'goat'] },
+    ham:       { name: 'Ham',            layers: ['creamcheese', 'ham', 'arugula', 'goat', 'walnut'] },
     persimmon: { name: 'Sweet Persimmon', layers: ['creamcheese', 'persimmon', 'walnut', 'honey'] },
-    pecan:     { name: 'Pecan Grape',    layers: ['creamcheese', 'grape', 'pecan'] },
-    tuna:      { name: 'Spicy Tuna',     layers: ['tuna', 'masago'] },
-    carrot:    { name: 'Mustard Carrot', layers: ['creamcheese', 'carrot'] },
+    pecan:     { name: 'Arugula Salad',  layers: ['arugula', 'goat', 'grape', 'pecan'] },
+    tuna:      { name: 'Spicy Egg Tuna', layers: ['tuna', 'masago'] },
+    carrot:    { name: 'Carrot Râpée',   layers: ['creamcheese', 'carrot', 'arugula'] },
   };
   const MENU = {
-    btb: 'B.T.B half', ham: 'Ham half', persimmon: 'Sweet Persimmon half', pecan: 'Pecan Grape half',
-    tuna: 'Spicy Tuna half', carrot: 'Mustard Carrot half',
+    btb: 'B.T.B half', ham: 'Ham half', persimmon: 'Sweet Persimmon half', pecan: 'Arugula Salad half',
+    tuna: 'Spicy Egg Tuna half', carrot: 'Carrot Râpée half',
     doyou: 'Do U latte', krice: 'K-Rice latte', mtl: 'Matcha tiramisu latte', hojicha: 'Hojicha tiramisu latte',
     biscoff: 'Biscoff latte', matcha: 'Matcha latte', tonic: 'Red Cold Brew', smoothie: 'Basil Tomato Smoothie',
   };
@@ -320,9 +320,9 @@
     btb:       { word: 'B.T.B',     color: '#dfe8cb' },
     persimmon: { word: 'Persimmon', color: '#f7d6b4' },
     ham:       { word: 'Ham',       color: '#f2d7d4' },
-    pecan:     { word: 'Pecan',     color: '#e6dcee' },
+    pecan:     { word: 'Arugula',   color: '#e3ecd2' },
     tuna:      { word: 'Tuna',      color: '#f6d5c6' },
-    carrot:    { word: 'Carrot',    color: '#f9ddb5' },
+    carrot:    { word: 'Râpée',     color: '#f9ddb5' },
   };
   const board = $('.board');
   const bPlate = $('[data-board-plate]');

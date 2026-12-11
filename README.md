@@ -35,3 +35,7 @@ GSAP 3.12 with ScrollTrigger, loaded from CDNs. Scrolling is the browser's own (
 ## Images
 
 Photos in `img/real/` are AGIIT's own, used with the owner's permission: food, tray and storefront shots from @agiitcoffee on Instagram (upscaled with Higgsfield), and the interior from AGIIT's own Google Maps uploads (relit and tidied with Higgsfield, with the room left as it is). They're credited on the page. Every other food and drink image was generated with Higgsfield (GPT Image 2.6) and is labeled "Concept image"; those are not photos of AGIIT's food. The menu items and drinks follow AGIIT's public menu as reported by The Infatuation, Korea Daily, Corner and Instagram.
+
+## Menu page
+
+`menu.html` (+ `menu.css`) is the full menu on its own page. Half bagels and combos follow AGIIT's printed in-store menu; drinks, pastry and bottles follow their Cash App order page (cash.app/$agiitla, Dec 10 2026). Dish photos in `img/menu/` are Higgsfield (GPT Image 2.6) re-renders of the photos on the printed menu.
