@@ -11,3 +11,24 @@ SQUARE_ENV = "sandbox"          # switch to "production" only when the owner is 
 SQUARE_APP_ID = ""              # sandbox-sq0idb-... (test) or sq0idp-... (live)
 SQUARE_LOCATION_ID = ""
 ALLOWED_ORIGINS = "https://abdusameer.github.io,http://127.0.0.1:4192"
+PUBLIC_URL = ""                 # this Worker's own address, e.g. https://agiit-checkout.<you>.workers.dev (used in approval links)
+GOOGLE_PLACE_ID = "ChIJiRs1KAC5woARAr3-5xZjdag"   # AGIIT on Google Maps (for "Post it on Google")
+GOOGLE_LOCATION = ""            # accounts/…/locations/… once the owner connects their Google Business Profile
+OWNER_EMAIL = ""                # where "new review" emails go (needs the RESEND_API_KEY secret)
+
+# Reviews board storage. Create it once with:  npx wrangler kv namespace create REVIEWS
+# then paste the id it prints below and remove the leading #'s.
+# [[kv_namespaces]]
+# binding = "REVIEWS"
+# id = ""
+
+# Checks Google for new reviews every 30 minutes (does nothing until GOOGLE_* are set).
+[triggers]
+crons = ["*/30 * * * *"]
+
+# Secrets (never in this file):  npx wrangler secret put <NAME>
+#   SQUARE_ACCESS_TOKEN   Square access token
+#   REVIEW_SECRET         any long random string; signs review links and owner approval links
+#   RESEND_API_KEY        optional, to email the owner about new reviews (resend.com)
+#   NOTIFY_WEBHOOK        optional, Slack/Discord webhook URL instead of (or as well as) email
+#   GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, GOOGLE_REFRESH_TOKEN   optional, for the Google import

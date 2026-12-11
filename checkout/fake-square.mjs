@@ -1,7 +1,7 @@
 // A fake Square API (sandbox host only) built from menu-snapshot.json, for tests and the local dev server.
 // Items marked sold in the snapshot are sold out; toggleSold(name) flips one, like the owner tapping "Sold out".
 export function installFakeSquare({ snap, loc: LOC, tax: TAX = 0.095 }) {
-  const realFetch = globalThis.fetch;
+  const realFetch = globalThis.fetch.bind(globalThis); // unbound window.fetch throws "Illegal invocation"
 
   // --- fake Square catalog in the real API's shape
   const objects = [];
@@ -24,20 +24,26 @@ export function installFakeSquare({ snap, loc: LOC, tax: TAX = 0.095 }) {
   const price = new Map();
   for (const it of snap.items) for (const v of it.vars) price.set(v.id, v.price);
   for (const L of Object.values(snap.lists)) for (const m of L.mods) price.set(m.id, m.price);
+  // names, as Square fills them in on real orders
+  const names = new Map();
+  for (const it of snap.items) for (const v of it.vars) names.set(v.id, { name: it.name, variation_name: v.name });
+  for (const L of Object.values(snap.lists)) for (const m of L.mods) names.set(m.id, { name: m.name });
+  const named = order => ({ ...order, line_items: order.line_items.map(l => ({ ...l, ...(names.get(l.catalog_object_id) || {}), modifiers: (l.modifiers || []).map(m => ({ ...m, ...(names.get(m.catalog_object_id) || {}) })) })) });
   const priceOrder = order => {
     const sub = order.line_items.reduce((s, l) => s + (price.get(l.catalog_object_id) + (l.modifiers || []).reduce((a, m) => a + price.get(m.catalog_object_id), 0)) * Number(l.quantity), 0);
     const tax = Math.round(sub * TAX);
-    return { ...order, id: 'ORDER' + Math.random().toString(36).slice(2, 10).toUpperCase(), total_money: { amount: sub + tax, currency: 'USD' }, total_tax_money: { amount: tax, currency: 'USD' } };
+    return { ...named(order), created_at: new Date().toISOString(), id: 'ORDER' + Math.random().toString(36).slice(2, 10).toUpperCase(), total_money: { amount: sub + tax, currency: 'USD' }, total_tax_money: { amount: tax, currency: 'USD' } };
   };
 
   let hours = [];
   const calls = [];
   const orders = new Map();
   globalThis.fetch = async (url, init = {}) => {
-    const u = new URL(url);
+    // In the browser demo this replaces the page's fetch, so relative URLs and Request objects must pass through untouched.
+    const u = new URL(url instanceof Request ? url.url : String(url), globalThis.location?.href);
+    if (u.origin !== 'https://connect.squareupsandbox.com') return realFetch(url, init);
     const body = init.body ? JSON.parse(init.body) : null;
     calls.push({ path: u.pathname, body });
-    if (u.origin !== 'https://connect.squareupsandbox.com') return realFetch(url, init);
     const ok = d => new Response(JSON.stringify(d), { status: 200 });
     if (u.pathname === '/v2/catalog/list') {
       const half = Math.ceil(objects.length / 2); // two pages, to exercise the cursor loop
@@ -45,6 +51,10 @@ export function installFakeSquare({ snap, loc: LOC, tax: TAX = 0.095 }) {
     }
     if (u.pathname === `/v2/locations/${LOC}`) return ok({ location: { id: LOC, timezone: 'America/Los_Angeles', business_hours: { periods: hours } } });
     if (u.pathname === '/v2/orders/calculate') return ok({ order: priceOrder(body.order) });
+    if (u.pathname.startsWith('/v2/orders/') && !body) {
+      const o = [...orders.values()].find(x => x.id === decodeURIComponent(u.pathname.slice(11)));
+      return o ? ok({ order: o }) : new Response(JSON.stringify({ errors: [{ code: 'NOT_FOUND' }] }), { status: 404 });
+    }
     if (u.pathname === '/v2/orders') {
       if (!orders.has(body.idempotency_key)) orders.set(body.idempotency_key, priceOrder(body.order));
       return ok({ order: orders.get(body.idempotency_key) });
@@ -56,7 +66,8 @@ export function installFakeSquare({ snap, loc: LOC, tax: TAX = 0.095 }) {
     throw new Error('unexpected ' + u.pathname);
   };
   const store = new Map();
-  globalThis.caches = { default: { match: async k => store.get(k.url)?.clone(), put: async (k, r) => { store.set(k.url, r); } } };
+  // defineProperty, not assignment: a browser's built-in `caches` can't be assigned to.
+  Object.defineProperty(globalThis, 'caches', { configurable: true, writable: true, value: { default: { match: async k => store.get(k.url)?.clone(), put: async (k, r) => { store.set(k.url, r); } } } });
 
 
   const setHours = h => { hours = h; };

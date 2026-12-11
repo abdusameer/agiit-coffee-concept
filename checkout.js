@@ -4,9 +4,26 @@
 
    Reads AGIIT's live Square menu through the checkout Worker (checkout/worker.js), so prices and
    "Sold out" follow whatever the café sets in Square. Payment runs through Square's Web Payments SDK:
-   card details and Cash App Pay approvals go straight to Square; this page only sees a one-time token. */
+   card details and Cash App Pay approvals go straight to Square; this page only sees a one-time token.
+
+   Two versions of the site share this code: the plain URL is the Cash App version, and ?pay=square is
+   the Square version. Until the Worker is set up, the Square version runs a test-mode demo in the
+   browser (checkout/demo.mjs) against a copy of AGIIT's menu, with no real payments. ?pay=cashapp
+   switches back. */
 (() => {
-  const API = (document.querySelector('meta[name="agiit-checkout"]')?.content || '').trim().replace(/\/$/, '');
+  const META = (document.querySelector('meta[name="agiit-checkout"]')?.content || '').trim().replace(/\/$/, '');
+  const pick = new URLSearchParams(location.search).get('pay');
+  try {
+    if (pick === 'square') sessionStorage.setItem('agiit-version', 'square');
+    if (pick === 'cashapp') sessionStorage.removeItem('agiit-version');
+  } catch {}
+  const wantSquare = pick === 'square' || (pick !== 'cashapp' && (() => { try { return sessionStorage.getItem('agiit-version') === 'square'; } catch { return false; } })());
+  // A real Worker address wins; otherwise the Square version uses the in-browser demo.
+  const API = META || (wantSquare ? 'demo' : '');
+  const demoModule = () => import('./checkout/demo.mjs?v=4'); // bump with demo/worker changes (browser cache)
+  const fetchApi = (path, init) => API === 'demo'
+    ? demoModule().then(m => m.call(path, init))
+    : fetch(API + path, init);
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -17,7 +34,7 @@
   let byKey = {};
   let mode = API ? 'loading' : 'off';
 
-  const ready = !API ? Promise.resolve(false) : fetch(API + '/menu', { headers: { accept: 'application/json' } })
+  const ready = !API ? Promise.resolve(false) : fetchApi('/menu', { headers: { accept: 'application/json' } })
     .then(r => (r.ok ? r.json() : Promise.reject(new Error('menu ' + r.status))))
     .then(m => { menu = m; mode = 'on'; return true; })
     .catch(e => { console.warn('Online checkout unavailable, using Cash App instead.', e); mode = 'off'; return false; });
@@ -26,7 +43,7 @@
   let lastMap = null;
   function reload() {
     if (!API) return Promise.resolve();
-    return fetch(API + '/menu', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(m => { if (m) menu = m; }).catch(() => {}).then(() => lastMap && link(lastMap));
+    return fetchApi('/menu', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(m => { if (m) menu = m; }).catch(() => {}).then(() => lastMap && link(lastMap));
   }
 
   // site keys → Square items. Tries the Square item ID first (from the Cash App links), then the name.
@@ -176,7 +193,7 @@
   }
 
   /* ------------------------------------------------------------ payment */
-  const post = (path, body) => fetch(API + path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
+  const post = (path, body) => fetchApi(path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
     .then(async r => { const d = await r.json().catch(() => ({})); if (!r.ok) throw Object.assign(new Error(d.error || 'Network problem. Nothing was charged.'), { code: d.code }); return d; })
     .catch(e => { if (e instanceof TypeError) throw new Error('Couldn’t reach the café’s checkout. Check your connection. Nothing was charged.'); throw e; });
   const newKey = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2) + '-web');
@@ -257,7 +274,7 @@
       const app = menu.app || {};
       if (app.env === 'fake') {
         // Local dev server only (checkout/dev-server.mjs): no Square SDK, test buttons instead.
-        $('[data-cashapp]', box).innerHTML = '<p class="sq-fake">Local test mode: no real payment form.</p>';
+        $('[data-cashapp]', box).innerHTML = '<p class="sq-fake">Test mode: no real payment form.</p>';
         $('[data-card]', box).innerHTML = '<button type="button" class="linkish" data-decline>Simulate a declined card</button>';
         $('[data-decline]', box).addEventListener('click', () => submit('cnon:card-nonce-declined'));
         card = { tokenize: async () => ({ status: 'OK', token: 'cnon:card-nonce-ok' }), destroy() {} };
@@ -327,6 +344,9 @@
     get hoursNote() { return menu?.hoursNote || ''; },
     get test() { return menu?.app?.env && menu.app.env !== 'production'; },
     ready, reload, link, item, state, priceLabel, choose, lineState, checkout, pendingPayment,
+    // for reviews.js: same server (or the in-browser demo) as checkout
+    api: API ? fetchApi : null,
+    demo: API === 'demo', demoModule,
     onReady(f) { ready.then(() => f()); },
   };
 })();

@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=4">
 <link rel="stylesheet" href="popup.css">
 <!--
   Asset provenance: photos in img/real/ are AGIIT's own Instagram photos (@agiitcoffee), used with the owner's OK and upscaled with Higgsfield. Every other photo and cutout in img/ was generated for this concept with Higgsfield
@@ -305,6 +305,8 @@
     </div>
   </figure>
 
+  <div class="rail-block" data-rail-block hidden></div>
+
   <div class="said-grid">
       <figure class="quote">
         <figcaption class="quote-item"><span class="rmini" aria-hidden="true"><img src="img/cut/bagel-s.webp" width="200" height="200" alt="" loading="lazy" decoding="async"><img src="img/cut/creamcheese-s.webp" width="200" height="200" alt="" loading="lazy" decoding="async"><img src="img/cut/grape-s.webp" width="200" height="200" alt="" loading="lazy" decoding="async"><img src="img/cut/pecan-s.webp" width="200" height="200" alt="" loading="lazy" decoding="async"></span><span>Arugula Salad half</span></figcaption>
@@ -372,6 +374,7 @@
     <h3 tabindex="-1"><span data-done-ticket></span> for <span data-done-name></span></h3>
     <p>AGIIT has it on their Square now. Pick it up at the counter, 3956 W 6th St, in about 10 minutes. Paid <b data-done-total></b>.</p>
     <a class="btn line full" data-done-receipt href="#" target="_blank" rel="noopener" hidden>View receipt</a>
+    <a class="sq-done-review" href="#said" data-done-review hidden>After you eat, rate this order on the review board →</a>
     <button class="btn ink full" type="button" data-done-close>Done</button>
   </div>
 </aside>
@@ -394,8 +397,9 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
-<script src="checkout.js" defer></script>
-<script src="app.js" defer></script>
+<script src="checkout.js?v=5" defer></script>
+<script src="app.js?v=4" defer></script>
+<script src="reviews.js?v=4" defer></script>
 <script src="popup.js" defer></script>
 </body>
 </html>

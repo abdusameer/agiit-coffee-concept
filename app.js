@@ -427,6 +427,7 @@
 
   function showPaid(r) {
     // Keep counter-only items (custom halves) so they can still be shown at the counter.
+    const paidItems = [...cart.values()].filter(l => l.variationId).map(l => `${l.qty > 1 ? l.qty + '× ' : ''}${l.name}${l.detail ? ` · ${l.detail.replace(/ · /g, ', ')}` : ''}`);
     [...cart.keys()].forEach(k => { if (cart.get(k).variationId) cart.delete(k); });
     paySig = ''; payView = null;
     renderCart();
@@ -435,6 +436,12 @@
     $('[data-done-ticket]', sqDone).textContent = '#' + r.ticket;
     $('[data-done-name]', sqDone).textContent = r.person.name;
     $('[data-done-total]', sqDone).textContent = money(r.total);
+    // Lets this buyer review this exact order on the board later (reviews.js).
+    if (r.reviewToken) {
+      try { localStorage.setItem('agiit-review', JSON.stringify({ orderId: r.orderId, token: r.reviewToken, ticket: r.ticket, name: r.person.name, items: paidItems, at: Date.now() })); } catch {}
+      window.dispatchEvent(new Event('agiit-reviewable'));
+    }
+    $('[data-done-review]', sqDone).hidden = !r.reviewToken;
     const rc = $('[data-done-receipt]', sqDone);
     rc.hidden = !r.receiptUrl;
     if (r.receiptUrl) rc.href = r.receiptUrl;
@@ -478,7 +485,9 @@
   SQ.onReady(async () => {
     if (!sqOn()) { renderCart(); return; }
     await SQ.link(Object.fromEntries(Object.keys(MENU).map(k => [k, { id: CA_ITEM[k] && caId(CA_ITEM[k]), name: SQ_NAME[k] }])));
-    $('.concept-bar').textContent = 'Unofficial concept by Lumera Creative · Not AGIIT’s website · Orders are paid here and go to AGIIT’s Square';
+    $('.concept-bar').textContent = SQ.test
+      ? 'Unofficial concept by Lumera Creative · Not AGIIT’s website · Square checkout preview · Test mode, no real charges'
+      : 'Unofficial concept by Lumera Creative · Not AGIIT’s website · Orders are paid here and go to AGIIT’s Square';
     const curb = $$('.curb').find(p => p.textContent.startsWith('Order ahead'));
     if (curb) curb.innerHTML = '<strong>Order ahead:</strong> pay here and your order goes straight to AGIIT’s counter. Pick it up at 3956 W 6th St.';
     markMenu();

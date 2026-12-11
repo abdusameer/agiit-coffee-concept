@@ -14,8 +14,12 @@
    Secret (set with `wrangler secret put SQUARE_ACCESS_TOKEN`, never in a file):
      SQUARE_ACCESS_TOKEN
 
+   Reviews (the board on the site, with owner approval) live in reviews.mjs and use the same Worker.
+
    Nothing here stores card numbers: the browser turns the card or Cash App Pay approval into a
    one-time token with Square's own SDK, and only that token passes through. */
+
+import { handleReviews, importGoogle, reviewToken, reviewsOn } from './reviews.mjs';
 
 const SQUARE_VERSION = '2025-01-23';
 const MENU_TTL = 30; // seconds; a "Sold out" tap in Square shows on the site within about this long
@@ -28,6 +32,9 @@ export default {
     const cors = corsFor(req, env);
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
     try {
+      if (url.pathname === '/reviews' || url.pathname.startsWith('/reviews/')) {
+        return await handleReviews(req, env, ctx, { cors, square: (p, b) => square(env, p, b), httpError, json, readJson });
+      }
       if (!env.SQUARE_ACCESS_TOKEN || !env.SQUARE_LOCATION_ID) throw httpError(503, 'Online ordering is not set up yet.');
       if (req.method === 'GET' && url.pathname === '/menu') {
         const menu = await getMenu(env, ctx);
@@ -48,6 +55,10 @@ export default {
       if (status === 500) console.error(e);
       return json({ error: status === 500 ? 'Something went wrong on our side. Nothing was charged.' : e.message, code: e.code }, status, cors);
     }
+  },
+  // Cron trigger (wrangler.toml [triggers]): pulls new Google reviews into the approval queue.
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(importGoogle(env).catch(e => console.error('Google import failed', e)));
   },
 };
 
@@ -248,6 +259,8 @@ async function pay(env, lineItems, body) {
     total: order.total_money.amount,
     receiptUrl: payment.receipt_url || null,
     status: payment.status,
+    // Lets this buyer review this order later (checked again by the Worker when they post).
+    reviewToken: reviewsOn(env) ? await reviewToken(env, order.id) : null,
   };
 }
 

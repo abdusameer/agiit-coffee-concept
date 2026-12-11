@@ -6,6 +6,36 @@ The menu, prices and sold-out items are read live from AGIIT's Square account, s
 
 Fees: Square's online rate, 2.9% + 30¢ per order (Square's published rate; check it on the owner's account).
 
+## Two versions
+
+- **Cash App version:** the plain site URL. Ordering hands off to AGIIT's Cash App page.
+- **Square version:** add `?pay=square` to the URL (`?pay=cashapp` switches back; the choice sticks while the tab is open).
+  Until the Worker is deployed, this runs a test-mode demo in the browser (`demo.mjs`) on a snapshot of AGIIT's menu. Nothing is charged.
+  Once the `agiit-checkout` meta tag holds the Worker address, the site uses the real Square checkout.
+
+## Review board ("On the rail")
+
+Reviews hang as tickets on a rail in the reviews section, each showing what was ordered. Past months stack into piles.
+Two sources, one owner approval step:
+
+- **Website orders.** After paying online, the buyer gets a "rate this order" ticket. The Worker checks a signed token for that order and reads the items from Square, so nobody can review an order they didn't place, and each order gets one review.
+- **Google.** A cron trigger checks AGIIT's Google Business Profile every 30 minutes. New reviews join the same queue and show on the board with a Google tag.
+- **Approval.** The owner gets an email (Resend) and/or a Slack/Discord message with a link that opens an Approve / Hold back page. Hold-back reasons are content only: spam, abuse, personal info, off-topic or not a real visit. There's no "low rating" option, because the FTC's 2024 review rule bans hiding reviews for being negative. Held reviews are kept with their reason.
+- **Before setup.** Until the review storage is set up, the board shows the soft-opening Google excerpts that are already on the page.
+
+To turn it on, after the checkout setup below:
+1. `npx wrangler kv namespace create REVIEWS`, then paste the id into `wrangler.toml` and uncomment the block.
+2. `npx wrangler secret put REVIEW_SECRET` (any long random string). Set `PUBLIC_URL` to the Worker's address.
+3. Notifications: set `OWNER_EMAIL` plus `npx wrangler secret put RESEND_API_KEY`, or `npx wrangler secret put NOTIFY_WEBHOOK`.
+4. The owner can bookmark the queue page `PUBLIC_URL/reviews/queue?sig=…`. Print the link with
+   `node -e "import('./reviews.mjs').then(async m => console.log(await m.queueSig({REVIEW_SECRET: process.argv[1]})))" <secret>`.
+5. Google (the owner does this, signed in to the Google account that manages AGIIT's Business Profile):
+   - Request Business Profile API access for a Google Cloud project.
+   - Create an OAuth client and get a refresh token with the `business.manage` scope.
+   - Save `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` and `GOOGLE_REFRESH_TOKEN` as secrets, and set `GOOGLE_LOCATION`.
+
+Tests: `node checkout/test-reviews.mjs`. In the Square demo (`?pay=square`), paying, reviewing and approving all run in the browser.
+
 ## How it fits together
 
 | Part | Where | Holds secrets? |
