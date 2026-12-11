@@ -42,6 +42,7 @@
     pistachio:   { name: 'Pistachio crumble',  cat: 'finish' },
     pecan:       { name: 'Sweet & spice pecan', cat: 'finish' },
     masago:      { name: 'Masago',             cat: 'finish' },
+    jalapeno:    { name: 'Jalapeño & relish', short: 'Jalapeño', cat: 'finish' },
     honey:       { name: 'Honey drizzle',      short: 'Honey', cat: 'finish' },
   };
   const CAT_Z = { spread: 10, main: 20, green: 30, finish: 40 };
@@ -50,34 +51,57 @@
     ham:       { name: 'Ham',            layers: ['creamcheese', 'ham', 'arugula', 'goat', 'walnut'] },
     persimmon: { name: 'Sweet Persimmon', layers: ['creamcheese', 'persimmon', 'walnut', 'honey'] },
     pecan:     { name: 'Arugula Salad',  layers: ['arugula', 'goat', 'grape', 'pecan'] },
-    tuna:      { name: 'Spicy Egg Tuna', layers: ['tuna', 'masago'] },
+    tuna:      { name: 'Spicy Egg Tuna', layers: ['tuna', 'masago', 'jalapeno'] },
+    eggtuna:   { name: 'Egg Tuna',       layers: ['tuna', 'masago'] },
+    caprese:   { name: 'Caprese',        layers: ['pesto', 'arugula', 'tomato', 'mozzarella'], stack: true },
     carrot:    { name: 'Carrot Râpée',   layers: ['creamcheese', 'carrot', 'arugula'] },
   };
   const MENU = {
     btb: 'B.T.B half', ham: 'Ham half', persimmon: 'Sweet Persimmon half', pecan: 'Arugula Salad half',
-    tuna: 'Spicy Egg Tuna half', carrot: 'Carrot Râpée half',
-    doyou: 'Do U latte', krice: 'K-Rice latte', mtl: 'Matcha tiramisu latte', hojicha: 'Hojicha tiramisu latte',
-    biscoff: 'Biscoff latte', matcha: 'Matcha latte', tonic: 'Red Cold Brew', smoothie: 'Basil Tomato Smoothie',
+    tuna: 'Spicy Egg Tuna half', carrot: 'Carrot Râpée half', eggtuna: 'Egg Tuna half', caprese: 'Caprese half',
+    doyou: "Do U Latte", krice: "K-Rice Latte", biscoff: "Biscoff Latte", dabang: "Da-bang Latte", honeybun: "Honey Bun Latte", sesame: "Black Sesame Latte", einspanner: "Einspanner", tonic: "Red Cold Brew", peach: "Peach Cold Brew", cblatte: "Cold Brew Latte", coldbrew: "Cold Brew", latte: "Latte", cappuccino: "Cappuccino", americano: "Americano", housecoffee: "House Coffee", mtl: "Matcha Tiramisu Latte", hojicha: "Hojicha Tiramisu Latte", doumatcha: "Do U Matcha", douhojicha: "Do U Hojicha", matcha: "Matcha Latte", hojichalatte: "Hojicha Latte", smoothie: "Basil Tomato Smoothie", sesamesmoothie: "Black Sesame Oatmeal Smoothie", avonana: "Avo-Nana Smoothie", jaspist: "Jasmine Pistachio Tea", limeblack: "Lime Black Tea", passion: "Passionfruit Green Tea", earlgrey: "Earl Grey Hot Tea", blacktea: "Black Hot Tea", jasmine: "Jasmine Hot Tea",
   };
   const MAX = 6;
 
   // Drinks: color is the section background when the cup is on stage. Pairings are our suggestions.
   const DRINKS = {
-    doyou:    { word: 'Do U',     tag: 'Signature', color: '#e9dccb', pair: 'btb',       desc: 'The house signature. Korean-style soy milk and espresso, topped with soy cream.' },
-    krice:    { word: 'K-Rice',   color: '#efe4cc', pair: 'ham',       desc: 'Sweet milk and espresso, topped with rice cream and a Korean-style rice cookie.' },
-    mtl:      { word: 'Tiramisu', color: '#d3e3b8', pair: 'pecan',     desc: 'Ceremonial matcha and milk, topped with tiramisu cream and covered in matcha powder.' },
-    hojicha:  { word: 'Hojicha',  color: '#d8b99a', pair: 'persimmon', desc: 'Premium hojicha and milk, topped with tiramisu cream and covered in hojicha powder.' },
-    biscoff:  { word: 'Biscoff',  color: '#e2b47c', pair: 'carrot',    desc: 'Espresso and milk with Biscoff spread, topped with Biscoff cream and a cookie.' },
-    matcha:   { word: 'Matcha',   color: '#b9d498', pair: 'tuna',      desc: 'Ceremonial matcha and milk, with optional agave syrup.' },
-    tonic:    { word: 'Tonic',    color: '#f4bfae', pair: 'ham',       desc: 'Red grapefruit with sparkling tonic and the house cold brew.' },
-    smoothie: { word: 'Tomato',   color: '#f2a593', pair: 'btb',       desc: 'Fresh basil and tomato blended with water and ice. Order it with the B.T.B.' },
+    doyou: { word: "Do U", tag: "Signature", color: '#e9dccb', pair: 'btb', price: '$7.00+', desc: "Korean-style soy milk and espresso, topped with soy cream." },
+    krice: { word: "K-Rice", color: '#efe4cc', pair: 'ham', price: '$7.00', desc: "Sweet milk and espresso, topped with rice cream and a Korean-style rice cookie." },
+    biscoff: { word: "Biscoff", color: '#e2b47c', pair: 'carrot', price: '$7.25+', desc: "Espresso and milk with Biscoff spread, topped with Biscoff cream and a cookie." },
+    dabang: { word: "Da-bang", color: '#e6c9a6', pair: 'eggtuna', price: '$7.00', desc: "Brown sugar, espresso and milk, topped with coffee cream." },
+    honeybun: { word: "Honey Bun", color: '#efd3a8', pair: 'persimmon', price: '$6.00', desc: "Espresso and milk with brown sugar, white chocolate and a touch of cinnamon." },
+    sesame: { word: "Sesame", color: '#d9d4cc', pair: 'tuna', price: '$6.00–$7.00+', desc: "Black sesame and milk with espresso." },
+    einspanner: { word: "Einspanner", color: '#e8d8c0', pair: 'ham', price: '$6.50–$7.50+', desc: "Espresso under a thick cap of sweet cream." },
+    tonic: { word: "Red", color: '#f4bfae', pair: 'ham', price: '$7.25+', desc: "Red grapefruit with sparkling tonic and the house cold brew." },
+    peach: { word: "Peach", color: '#f7cfae', pair: 'pecan', price: '$6.50–$7.50+', desc: "The house cold brew with peach." },
+    cblatte: { word: "Cold Brew", color: '#e3d2bd', pair: 'eggtuna', price: '$7.00–$8.00+', desc: "Milk with the house cold brew." },
+    coldbrew: { word: "Cold Brew", color: '#d9c2a8', pair: 'tuna', price: '$6.00–$7.00', desc: "The house cold brew, over ice." },
+    latte: { word: "Latte", color: '#eadfce', pair: 'carrot', price: '$5.00–$6.00+', desc: "Espresso and milk." },
+    cappuccino: { word: "Cappuccino", color: '#ecdcc6', pair: 'persimmon', price: '$5.25+', hot: true, desc: "12 oz, hot." },
+    americano: { word: "Americano", color: '#dcc6ae', pair: 'eggtuna', price: '$4.00–$5.00+', desc: "Espresso and water, hot or iced." },
+    housecoffee: { word: "Drip", color: '#e4d6c4', pair: 'carrot', price: '$2.00+', hot: true, desc: "12 oz, hot." },
+    mtl: { word: "Tiramisu", color: '#d3e3b8', pair: 'pecan', price: '$8.00+', desc: "Ceremonial matcha and milk, topped with tiramisu cream and covered in matcha powder." },
+    hojicha: { word: "Hojicha", color: '#d8b99a', pair: 'persimmon', price: '$8.00+', desc: "Premium hojicha and milk, topped with tiramisu cream and covered in hojicha powder." },
+    doumatcha: { word: "Do U", color: '#d6e5bf', pair: 'btb', price: '$7.75+', desc: "Korean-style soybean milk with ceremonial matcha syrup and soybean cream on top." },
+    douhojicha: { word: "Do U", color: '#e0c8ad', pair: 'persimmon', price: '$7.75+', desc: "Korean-style soybean milk with premium hojicha syrup and soybean cream on top." },
+    matcha: { word: "Matcha", color: '#b9d498', pair: 'tuna', price: '$7.00–$8.00+', desc: "Ceremonial matcha and milk, with optional agave syrup." },
+    hojichalatte: { word: "Hojicha", color: '#dcbfa0', pair: 'ham', price: '$7.00–$8.00+', desc: "Premium hojicha and milk, with optional agave syrup." },
+    smoothie: { word: "Tomato", color: '#f2a593', pair: 'btb', price: '$7.50+', desc: "Fresh basil and tomato blended with water and ice. Order it with the B.T.B." },
+    sesamesmoothie: { word: "Sesame", color: '#d6d2cb', pair: 'persimmon', price: '$7.75+', desc: "Black sesame and soaked oats blended with milk and ice, sweetened with condensed milk." },
+    avonana: { word: "Avo-Nana", color: '#d4e3a8', pair: 'caprese', price: '$8.25', desc: "Fresh avocado and banana blended with milk, ice and honey." },
+    jaspist: { word: "Jasmine", color: '#dfe8bd', pair: 'btb', price: '$7.00', desc: "Jasmine tea with pistachio." },
+    limeblack: { word: "Lime", color: '#f0cfa0', pair: 'tuna', price: '$6.75', desc: "Black tea with fresh lime, over ice." },
+    passion: { word: "Passion", color: '#cfe4a3', pair: 'caprese', price: '$7.00', desc: "Green tea with passionfruit, over ice." },
+    earlgrey: { word: "Earl Grey", color: '#e8c6ae', pair: 'carrot', price: '$4.25+', hot: true, desc: "12 oz, hot." },
+    blacktea: { word: "Black Tea", color: '#e6c1a8', pair: 'ham', price: '$4.25', hot: true, desc: "12 oz, hot." },
+    jasmine: { word: "Jasmine", color: '#e3ebc9', pair: 'pecan', price: '$4.25', hot: true, desc: "12 oz, hot." },
   };
   // What each topping pulls toward on the drinks side, for the pairing step after Order now.
   const AFFINITY = {
     persimmon: ['hojicha', 'krice', 'mtl'], honey: ['hojicha', 'krice', 'biscoff'], grape: ['mtl', 'hojicha', 'tonic'],
     pecan: ['biscoff', 'hojicha', 'krice'], walnut: ['hojicha', 'krice', 'doyou'],
     tomato: ['smoothie', 'matcha', 'tonic'], pistachio: ['mtl', 'doyou', 'smoothie'], mozzarella: ['smoothie', 'doyou'], pesto: ['smoothie', 'matcha', 'doyou'], arugula: ['tonic', 'matcha'],
-    ham: ['tonic', 'doyou', 'krice'], goat: ['tonic', 'doyou'], tuna: ['matcha', 'tonic', 'doyou'], masago: ['matcha', 'tonic'],
+    ham: ['tonic', 'doyou', 'krice'], goat: ['tonic', 'doyou'], tuna: ['matcha', 'tonic', 'doyou'], masago: ['matcha', 'tonic'], jalapeno: ['limeblack', 'passion', 'tonic'],
     carrot: ['biscoff', 'smoothie', 'tonic'], creamcheese: ['doyou', 'krice'],
   };
 
@@ -323,6 +347,8 @@
     pecan:     { word: 'Arugula',   color: '#e3ecd2' },
     tuna:      { word: 'Tuna',      color: '#f6d5c6' },
     carrot:    { word: 'Râpée',     color: '#f9ddb5' },
+    caprese:   { word: 'Caprese',   color: '#f3d6cc' },
+    eggtuna:   { word: 'Egg Tuna',  color: '#f7e3c6' },
   };
   const board = $('.board');
   const bPlate = $('[data-board-plate]');
@@ -348,7 +374,7 @@
       const img = new Image();
       img.decoding = 'async';
       img.src = `img/cut/${id}.webp`; img.alt = ''; img.className = 'layer';
-      img.style.zIndex = CAT_Z[ING[id].cat] + k;
+      img.style.zIndex = PRESETS[key].stack ? 10 + k : CAT_Z[ING[id].cat] + k; // stack: keep the listed order (greens under the slices)
       img.style.rotate = `${(k * 67 + i * 41) % 360}deg`;
       el.appendChild(img);
     });
@@ -391,7 +417,6 @@
   const idle = cb => (window.requestIdleCallback ? requestIdleCallback(cb, { timeout: 2500 }) : setTimeout(cb, 1200));
   addEventListener('load', () => idle(() => {
     dishes.forEach((d, i) => { setFor(i); const ph = $('.dish-photo img', d); if (ph) { ph.loading = 'eager'; ph.decode?.().catch(() => {}); } });
-    Object.keys(DRINKS).forEach(k => { const im = new Image(); im.src = `img/drink/${k}.webp`; });
     $$('img[loading="lazy"]').forEach((im, n) => setTimeout(() => { im.loading = 'eager'; }, n * 80));
   }), { once: true });
 
@@ -399,20 +424,22 @@
   const sip = $('.sip');
   const sipCup = $('[data-sip-cup]');
   let sipKey = 'doyou';
+  const shelfCups = $$('.sip-shelf .cup');
   function showDrink(k) {
     if (k === sipKey) return;
-    const prev = $$('.cup').findIndex(c => c.dataset.sip === sipKey);
-    const next = $$('.cup').findIndex(c => c.dataset.sip === k);
+    const prev = shelfCups.findIndex(c => c.dataset.sip === sipKey);
+    const next = shelfCups.findIndex(c => c.dataset.sip === k);
     const dir = next > prev ? 1 : -1;
     sipKey = k;
     const d = DRINKS[k];
-    $$('.cup').forEach(c => c.setAttribute('aria-pressed', String(c.dataset.sip === k)));
+    shelfCups.forEach(c => c.setAttribute('aria-pressed', String(c.dataset.sip === k)));
     sip.style.setProperty('--dc', d.color);
     const swap = () => {
       sipCup.src = `img/drink/${k}.webp`;
-      sipCup.alt = 'Iced ' + MENU[k];
+      sipCup.alt = (d.hot ? 'Hot ' : 'Iced ') + MENU[k];
       $('[data-sip-word]').textContent = d.word;
       $('[data-sip-name]').innerHTML = MENU[k] + (d.tag ? ` <small>${d.tag}</small>` : '');
+      $('[data-sip-price]').textContent = d.price;
       $('[data-sip-desc]').textContent = d.desc;
       $('[data-sip-pair]').textContent = 'the ' + PRESETS[d.pair].name;
     };
@@ -425,7 +452,30 @@
       .fromTo('[data-sip-word]', { xPercent: -50 + 6 * dir, opacity: 0 }, { xPercent: -50, opacity: 1, duration: .6, ease: 'power3.out' }, '<')
       .to('.sip-info > *', { opacity: 1, y: 0, duration: .35, stagger: .04, ease: 'power3.out' }, '<.1');
   }
-  $$('.cup').forEach(c => c.addEventListener('click', () => showDrink(c.dataset.sip)));
+  const warmed = new Set();
+  const warm = k => { if (warmed.has(k)) return; warmed.add(k); const im = new Image(); im.src = `img/drink/${k}.webp`; };
+  shelfCups.forEach(c => {
+    c.addEventListener('click', () => showDrink(c.dataset.sip));
+    c.addEventListener('pointerenter', () => warm(c.dataset.sip));
+    c.addEventListener('focus', () => warm(c.dataset.sip));
+  });
+  // Type chips slide the shelf to that group instead of jumping the page.
+  const shelf = $('[data-sip-shelf]');
+  const jumps = $$('[data-sip-jump]');
+  const groupX = g => $('#sip-' + g).offsetLeft - shelf.firstElementChild.offsetLeft;
+  jumps.forEach(j => j.addEventListener('click', e => {
+    e.preventDefault();
+    shelf.scrollTo({ left: groupX(j.dataset.sipJump), behavior: reduce ? 'auto' : 'smooth' });
+  }));
+  const markJump = () => {
+    const x = shelf.scrollLeft + 40;
+    let on = jumps[0];
+    jumps.forEach(j => { if (groupX(j.dataset.sipJump) <= x) on = j; });
+    if (shelf.scrollLeft + shelf.clientWidth >= shelf.scrollWidth - 4) on = jumps[jumps.length - 1];
+    jumps.forEach(j => j.toggleAttribute('aria-current', j === on));
+  };
+  shelf.addEventListener('scroll', markJump, { passive: true });
+  markJump();
   $('[data-sip-add]').addEventListener('click', () => addToCart(sipKey, MENU[sipKey]));
   $('[data-sip-pair]').addEventListener('click', () => {
     const top = $('#counter').getBoundingClientRect().top + scrollY - $('.bar').offsetHeight;
@@ -660,7 +710,7 @@
     addEventListener('scroll', () => { if (!root.classList.contains('is-scrolling')) root.classList.add('is-scrolling'); clearTimeout(stillT); stillT = setTimeout(() => root.classList.remove('is-scrolling'), 140); }, { passive: true });
     G.ticker.add(t => lenis.raf(t * 1000));
     G.ticker.lagSmoothing(0);
-    $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+    $$('a[href^="#"]:not([data-sip-jump])').forEach(a => a.addEventListener('click', e => {
       const t = $(a.getAttribute('href'));
       if (!t) return;
       e.preventDefault();
@@ -692,7 +742,7 @@
   $$('.split').forEach(el => {
     G.from($$('.w>span', el), { yPercent: 110, duration: .8, stagger: .07, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 85%', once: true } });
   });
-  G.from('.cup', { y: 50, opacity: 0, duration: .6, stagger: .05, ease: 'back.out(1.6)', scrollTrigger: { trigger: '.sip-shelf', start: 'top 95%', once: true } });
+  G.from('.sip-shelf .cup', { y: 50, opacity: 0, duration: .6, stagger: { amount: .7 }, ease: 'back.out(1.6)', scrollTrigger: { trigger: '.sip-shelf', start: 'top 95%', once: true } });
   G.from(sipCup, { y: 80, rotation: -6, opacity: 0, duration: .9, ease: 'back.out(1.4)', scrollTrigger: { trigger: '.sip-stage', start: 'top 75%', once: true } });
   G.from('.quote', { y: 40, opacity: 0, duration: .7, stagger: .08, ease: 'power3.out', scrollTrigger: { trigger: '.said-grid', start: 'top 85%', once: true } });
   addEventListener('load', () => ST.refresh());

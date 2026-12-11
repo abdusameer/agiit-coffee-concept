@@ -82,6 +82,8 @@
       <button type="button" data-preset="pecan">Arugula Salad</button>
       <button type="button" data-preset="tuna">Spicy Egg Tuna</button>
       <button type="button" data-preset="carrot">Carrot Râpée</button>
+      <button type="button" data-preset="caprese">Caprese</button>
+      <button type="button" data-preset="eggtuna">Egg Tuna</button>
     </div>
   </div>
 
@@ -121,7 +123,7 @@
 <section class="board" id="halves" aria-labelledby="halves-title">
   <div class="board-head">
     <h2 id="halves-title" class="split">The house halves.</h2>
-    <p>Eight on the menu, open-faced and loaded to the edge. Here are six; the Caprese and Egg Tuna are on the full menu.</p>
+    <p>All eight, open-faced and loaded to the edge. Tap one to build it on the plate.</p>
     <a class="board-menu" href="menu.html">See the full menu</a>
   </div>
   <div class="board-track" data-board>
@@ -195,30 +197,54 @@
             </div>
           </div>
         </li>
+        <li class="dish" data-dish="caprese">
+          <figure class="dish-photo"><img decoding="async" src="img/caprese.webp" width="600" height="750" loading="lazy" alt="Caprese half bagel with pesto, arugula, tomato and mozzarella under balsamic glaze"><figcaption>Concept image</figcaption></figure>
+          <div class="dish-copy">
+            <h3>Caprese <small>$7.50</small></h3>
+            <p>House basil pesto, fresh arugula, tomato slice, mozzarella slice and balsamic glaze.</p>
+            <div class="dish-actions">
+              <button type="button" class="btn ink" data-order="caprese">Add to order</button>
+              <a class="try" href="?build=caprese#counter" data-try="caprese">Make it your own</a>
+            </div>
+          </div>
+        </li>
+        <li class="dish" data-dish="eggtuna">
+          <figure class="dish-photo"><img decoding="async" src="img/eggtuna.webp" width="600" height="750" loading="lazy" alt="Egg tuna half bagel flecked with masago and black pepper"><figcaption>Concept image</figcaption></figure>
+          <div class="dish-copy">
+            <h3>Egg Tuna <small>$5.75</small></h3>
+            <p>Steamed egg, tuna, mayo and masago. Also comes as a combo with an Americano for $8.00.</p>
+            <div class="dish-actions">
+              <button type="button" class="btn ink" data-order="eggtuna">Add to order</button>
+              <a class="try" href="?build=eggtuna#counter" data-try="eggtuna">Make it your own</a>
+            </div>
+          </div>
+        </li>
       </ol>
     </div>
   </div>
-  <nav class="board-nav" aria-label="House halves" data-lenis-prevent><button type="button" data-goto="0">B.T.B</button><button type="button" data-goto="1">Sweet Persimmon</button><button type="button" data-goto="2">Ham</button><button type="button" data-goto="3">Arugula Salad</button><button type="button" data-goto="4">Spicy Egg Tuna</button><button type="button" data-goto="5">Carrot Râpée</button></nav>
+  <nav class="board-nav" aria-label="House halves" data-lenis-prevent><button type="button" data-goto="0">B.T.B</button><button type="button" data-goto="1">Sweet Persimmon</button><button type="button" data-goto="2">Ham</button><button type="button" data-goto="3">Arugula Salad</button><button type="button" data-goto="4">Spicy Egg Tuna</button><button type="button" data-goto="5">Carrot Râpée</button><button type="button" data-goto="6">Caprese</button><button type="button" data-goto="7">Egg Tuna</button></nav>
 </section>
 
 <!-- DRINKS -->
 <section class="sip" id="drinks" aria-labelledby="drinks-title">
   <div class="sip-head">
     <h2 id="drinks-title" class="split">Something to sip.</h2>
-    <p>Eight on the bar, from the signature Do U to a tomato basil smoothie. Tap a cup.</p>
+    <p>Thirty on the bar, from the signature Do U to a black sesame oatmeal smoothie. Tap a cup.</p>
   </div>
   <div class="sip-stage">
     <p class="sip-word" data-sip-word aria-hidden="true">Do U</p>
     <img decoding="async" class="sip-cup" data-sip-cup src="img/drink/doyou.webp" width="768" height="960" alt="Iced Do U latte">
     <div class="sip-info" aria-live="polite">
-      <h3 data-sip-name>Do U latte <small>Signature</small></h3>
-      <p data-sip-desc>The house signature, and the one Corner says to order. Ask the counter what’s in it.</p>
+      <h3 data-sip-name>Do U Latte <small>Signature</small></h3>
+      <p class="sip-price" data-sip-price>$7.00+</p>
+      <p data-sip-desc>Korean-style soy milk and espresso, topped with soy cream.</p>
       <p class="sip-pair">Try it with <button type="button" class="try" data-sip-pair>the B.T.B</button></p>
       <button type="button" class="btn ink" data-sip-add>Add to order</button>
     </div>
   </div>
-  <div class="sip-shelf" role="group" aria-label="Drinks" data-lenis-prevent><button type="button" class="cup" data-sip="doyou" aria-pressed="true"><img decoding="async" src="img/drink/doyou-s.webp" width="160" height="200" alt=""><span>Do U latte</span></button><button type="button" class="cup" data-sip="krice" aria-pressed="false"><img decoding="async" src="img/drink/krice-s.webp" width="160" height="200" alt=""><span>K-Rice latte</span></button><button type="button" class="cup" data-sip="mtl" aria-pressed="false"><img decoding="async" src="img/drink/mtl-s.webp" width="160" height="200" alt=""><span>Matcha tiramisu latte</span></button><button type="button" class="cup" data-sip="hojicha" aria-pressed="false"><img decoding="async" src="img/drink/hojicha-s.webp" width="160" height="200" alt=""><span>Hojicha tiramisu latte</span></button><button type="button" class="cup" data-sip="biscoff" aria-pressed="false"><img decoding="async" src="img/drink/biscoff-s.webp" width="160" height="200" alt=""><span>Biscoff latte</span></button><button type="button" class="cup" data-sip="matcha" aria-pressed="false"><img decoding="async" src="img/drink/matcha-s.webp" width="160" height="200" alt=""><span>Matcha latte</span></button><button type="button" class="cup" data-sip="tonic" aria-pressed="false"><img decoding="async" src="img/drink/tonic-s.webp" width="160" height="200" alt=""><span>Red Cold Brew</span></button><button type="button" class="cup" data-sip="smoothie" aria-pressed="false"><img decoding="async" src="img/drink/smoothie-s.webp" width="160" height="200" alt=""><span>Basil tomato smoothie</span></button></div>
-  <p class="fine sip-fine">Pairings are our suggestions, not AGIIT’s.</p>
+  <nav class="sip-jump" aria-label="Drink types"><a href="#sip-coffee" data-sip-jump="coffee">Coffee</a><a href="#sip-matcha" data-sip-jump="matcha">Matcha &amp; hojicha</a><a href="#sip-blended" data-sip-jump="blended">Blended</a><a href="#sip-tea" data-sip-jump="tea">Tea</a></nav>
+  <div class="sip-shelf" data-sip-shelf data-lenis-prevent><div class="cup-group" id="sip-coffee" role="group" aria-label="Coffee"><p class="cup-label">Coffee</p><div class="cup-row"><button type="button" class="cup" data-sip="doyou" aria-pressed="true"><img decoding="async" loading="lazy" src="img/drink/doyou-s.webp" width="160" height="200" alt=""><span>Do U Latte</span><b>$7.00+</b></button><button type="button" class="cup" data-sip="krice" aria-pressed="false"><img decoding="async" loading="lazy" src="img/drink/krice-s.webp" width="160" height="200" alt=""><span>K-Rice Latte</span><b>$7.00</b></button><button type="button" class="cup" data-sip="biscoff" aria-pressed="false"><img decoding="async" loading="lazy" src="img/drink/biscoff-s.webp" width="160" height="200" alt=""><span>Biscoff Latte</span><b>$7.25+</b></button><button type="button" class="cup" data-sip="dabang" aria-pressed="false"><img decoding="async" loading="lazy" src="img/drink/dabang-s.webp" width="160" height="200" alt=""><span>Da-bang Latte</span><b>$7.00</b></button><button type="button" class="cup" data-sip="honeybun" aria-pressed="false"><img decoding="async" loading="lazy" src="img/drink/honeybun-s.webp" width="160" height="200" alt=""><span>Honey Bun Latte</span><b>$6.00</b></button><button type="button" class="cup" data-sip="sesame" aria-pressed="false"><img decoding="async" loading="lazy" src="img/drink/sesame-s.webp" width="160" height="200" alt=""><span>Black Sesame Latte</span><b>$6.00–$7.00+</b></button><button type="button" class="cup" data-sip="einspanner" aria-pressed="false"><img decoding="async" loading="lazy" src="img/drink/einspanner-s.webp" width="160" height="200" alt=""><span>Einspanner</span><b>$6.50–$7.50+</b></button><button type="button" class="cup" data-sip="tonic" aria-pressed="false"><img decoding="async" loading="lazy" src="img/drink/tonic-s.webp" width="160" height="200" alt=""><span>Red Cold Brew</span><b>$7.25+</b></button><button type="button" class="cup" data-sip="peach" aria-pressed="false"><img decoding="async" loading="lazy" src="img/drink/peach-s.webp" width="160" height="200" alt=""><span>Peach Cold Brew</span><b>$6.50–$7.50+</b></button><button type="button" class="cup" data-sip="cblatte" aria-pressed="false"><img decoding="async" loading="lazy" src="img/drink/cblatte-s.webp" width="160" height="200" alt=""><span>Cold Brew Latte</span><b>$7.00–$8.00+</b></button><button type="button" class="cup" data-sip="coldbrew" aria-pressed="false"><img decoding="async" loading="lazy" src="img/drink/coldbrew-s.webp" width="160" height="200" alt=""><span>Cold Brew</span><b>$6.00–$7.00</b></button><button type="button" class="cup" data-sip="latte" aria-pressed="false"><img decoding="async" loading="lazy" src="img/drink/latte-s.webp" width="160" height="200" alt=""><span>Latte</span><b>$5.00–$6.00+</b></button><button type="button" class="cup" data-sip="cappuccino" aria-pressed="false"><img decoding="async" loading="lazy" src="img/drink/cappuccino-s.webp" width="160" height="200" alt=""><span>Cappuccino</span><b>$5.25+</b></button><button type="button" class="cup" data-sip="americano" aria-pressed="false"><img decoding="async" loading="lazy" src="img/drink/americano-s.webp" width="160" height="200" alt=""><span>Americano</span><b>$4.00–$5.00+</b></button><button type="button" class="cup" data-sip="housecoffee" aria-pressed="false"><img decoding="async" loading="lazy" src="img/drink/housecoffee-s.webp" width="160" height="200" alt=""><span>House Coffee</span><b>$2.00+</b></button></div></div><div class="cup-group" id="sip-matcha" role="group" aria-label="Matcha &amp; hojicha"><p class="cup-label">Matcha &amp; hojicha</p><div class="cup-row"><button type="button" class="cup" data-sip="mtl" aria-pressed="false"><img decoding="async" loading="lazy" src="img/drink/mtl-s.webp" width="160" height="200" alt=""><span>Matcha Tiramisu Latte</span><b>$8.00+</b></button><button type="button" class="cup" data-sip="hojicha" aria-pressed="false"><img decoding="async" loading="lazy" src="img/drink/hojicha-s.webp" width="160" height="200" alt=""><span>Hojicha Tiramisu Latte</span><b>$8.00+</b></button><button type="button" class="cup" data-sip="doumatcha" aria-pressed="false"><img decoding="async" loading="lazy" src="img/drink/doumatcha-s.webp" width="160" height="200" alt=""><span>Do U Matcha</span><b>$7.75+</b></button><button type="button" class="cup" data-sip="douhojicha" aria-pressed="false"><img decoding="async" loading="lazy" src="img/drink/douhojicha-s.webp" width="160" height="200" alt=""><span>Do U Hojicha</span><b>$7.75+</b></button><button type="button" class="cup" data-sip="matcha" aria-pressed="false"><img decoding="async" loading="lazy" src="img/drink/matcha-s.webp" width="160" height="200" alt=""><span>Matcha Latte</span><b>$7.00–$8.00+</b></button><button type="button" class="cup" data-sip="hojichalatte" aria-pressed="false"><img decoding="async" loading="lazy" src="img/drink/hojichalatte-s.webp" width="160" height="200" alt=""><span>Hojicha Latte</span><b>$7.00–$8.00+</b></button></div></div><div class="cup-group" id="sip-blended" role="group" aria-label="Blended"><p class="cup-label">Blended</p><div class="cup-row"><button type="button" class="cup" data-sip="smoothie" aria-pressed="false"><img decoding="async" loading="lazy" src="img/drink/smoothie-s.webp" width="160" height="200" alt=""><span>Basil Tomato Smoothie</span><b>$7.50+</b></button><button type="button" class="cup" data-sip="sesamesmoothie" aria-pressed="false"><img decoding="async" loading="lazy" src="img/drink/sesamesmoothie-s.webp" width="160" height="200" alt=""><span>Black Sesame Oatmeal Smoothie</span><b>$7.75+</b></button><button type="button" class="cup" data-sip="avonana" aria-pressed="false"><img decoding="async" loading="lazy" src="img/drink/avonana-s.webp" width="160" height="200" alt=""><span>Avo-Nana Smoothie</span><b>$8.25</b></button></div></div><div class="cup-group" id="sip-tea" role="group" aria-label="Tea"><p class="cup-label">Tea</p><div class="cup-row"><button type="button" class="cup" data-sip="jaspist" aria-pressed="false"><img decoding="async" loading="lazy" src="img/drink/jaspist-s.webp" width="160" height="200" alt=""><span>Jasmine Pistachio Tea</span><b>$7.00</b></button><button type="button" class="cup" data-sip="limeblack" aria-pressed="false"><img decoding="async" loading="lazy" src="img/drink/limeblack-s.webp" width="160" height="200" alt=""><span>Lime Black Tea</span><b>$6.75</b></button><button type="button" class="cup" data-sip="passion" aria-pressed="false"><img decoding="async" loading="lazy" src="img/drink/passion-s.webp" width="160" height="200" alt=""><span>Passionfruit Green Tea</span><b>$7.00</b></button><button type="button" class="cup" data-sip="earlgrey" aria-pressed="false"><img decoding="async" loading="lazy" src="img/drink/earlgrey-s.webp" width="160" height="200" alt=""><span>Earl Grey Hot Tea</span><b>$4.25+</b></button><button type="button" class="cup" data-sip="blacktea" aria-pressed="false"><img decoding="async" loading="lazy" src="img/drink/blacktea-s.webp" width="160" height="200" alt=""><span>Black Hot Tea</span><b>$4.25</b></button><button type="button" class="cup" data-sip="jasmine" aria-pressed="false"><img decoding="async" loading="lazy" src="img/drink/jasmine-s.webp" width="160" height="200" alt=""><span>Jasmine Hot Tea</span><b>$4.25</b></button></div></div></div>
+  <p class="fine sip-fine">Prices from AGIIT’s Cash App menu; a + means extras cost more. Drink photos are concept images. Pairings are our suggestions, not AGIIT’s.</p>
 </section>
 
 <!-- COME BY -->
