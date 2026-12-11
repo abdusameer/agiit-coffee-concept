@@ -1,0 +1,13 @@
+# Cloudflare Worker for AGIIT. online checkout. Deploy from this folder:
+#   npx wrangler login
+#   npx wrangler secret put SQUARE_ACCESS_TOKEN
+#   npx wrangler deploy
+name = "agiit-checkout"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+SQUARE_ENV = "sandbox"          # switch to "production" only when the owner is ready to take real payments
+SQUARE_APP_ID = ""              # sandbox-sq0idb-... (test) or sq0idp-... (live)
+SQUARE_LOCATION_ID = ""
+ALLOWED_ORIGINS = "https://abdusameer.github.io,http://127.0.0.1:4192"

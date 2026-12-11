@@ -1,6 +1,6 @@
 # AGIIT. website concept
 
-An unofficial website concept for AGIIT., a bagel, coffee and matcha café at 3956 W 6th St, Koreatown, Los Angeles. Lumera Creative made it as a pitch and study piece. AGIIT did not make it, ask for it or approve it. The page is marked `noindex`, carries a disclosure bar, and its ordering is a demo that sends nothing.
+An unofficial website concept for AGIIT., a bagel, coffee and matcha café at 3956 W 6th St, Koreatown, Los Angeles. Lumera Creative made it as a pitch and study piece. AGIIT did not make it, ask for it or approve it. The page is marked `noindex`, carries a disclosure bar, and online payment stays in Square test mode until the owner connects their account.
 
 ## What's in it
 
@@ -9,7 +9,7 @@ An unofficial website concept for AGIIT., a bagel, coffee and matcha café at 39
 - **The house halves.** The six documented halves sit on a tap-to-pick stage. The section changes color for each one.
 - **Something to sip.** Eight real drinks on a shelf. Picking one changes the cup and the section color.
 - **Come by**: address, hours, a photo of the real room, a laptop-friendly note, curbside and a demo crowd estimate.
-- **Checkout (demo).** Pick counter or curbside. Curbside uses tap-to-pick car color and type, so there's nothing to type. Pay with defaults to Cash App, with AGIIT's real cashtag ($agiitla) ready to open.
+- **Ordering.** With online checkout set up, people pick sizes and options, pay on the page by card or Cash App Pay, and the order lands on AGIIT's Square. Without it, the cart walks people through adding each item on AGIIT's Cash App page. See [checkout/README.md](checkout/README.md).
 - **What the soft opening said.** Short excerpts from public Google Maps reviews and Corner, credited and linked, collected Dec 9, 2026.
 
 ## Versions

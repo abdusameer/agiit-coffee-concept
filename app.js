@@ -287,18 +287,46 @@
   btnClear.addEventListener('click', () => { setPreset(null); busy = busy.then(clearAll); });
 
   /* ------------------------------------------------------------ cart */
-  // key -> {name, detail, qty, sent}. Kept in localStorage so the list survives a trip to the Cash App app.
+  // Two ways to pay, one cart:
+  //  - Square checkout (checkout.js): AGIIT's live Square menu, pay on this page, order lands on the café's Square.
+  //  - Cash App hand-off (fallback when checkout isn't set up or can't be reached): each item opens on Cash App.
+  // key -> {name, detail, qty, sent} (+ base, variationId, modifierIds, unit for Square lines). Kept in localStorage.
+  const SQ = window.AGIIT_SQ || { mode: 'off', onReady() {}, state: () => 'off' };
+  const sqOn = () => SQ.mode === 'on';
   const cart = new Map();
   try { (JSON.parse(localStorage.getItem('agiit-order')) || []).forEach(([k, i]) => cart.set(k, i)); } catch (e) {}
   const save = () => { try { localStorage.setItem('agiit-order', JSON.stringify([...cart])); } catch (e) {} };
   const countEl = $('[data-count]');
   const cartEl = $('[data-cart]');
   const handoff = $('[data-handoff]');
+  const sqBox = $('[data-sq]');
+  const sqDone = $('[data-sq-done]');
   const progressEl = $('[data-progress]');
   const payBtn = $('[data-pay]');
   const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const money = c => '$' + (c / 100).toFixed(2);
+  const caKey = k => (cart.get(k)?.base || k);
+  let payView = null;
+  let paySig = '';
 
   function addToCart(key, name, detail = '') {
+    if (sqOn() || SQ.mode === 'loading') {
+      if (SQ.mode === 'loading') { toast('One moment, loading the menu…'); return; }
+      const st = SQ.state(key);
+      if (st === 'sold') { toast(`${name} is sold out right now`); return; }
+      if (st === 'ok') {
+        SQ.choose(key).then(line => {
+          if (!line) return;
+          const it = cart.get(line.key) || { ...line, qty: 0 };
+          it.qty++;
+          cart.set(line.key, it);
+          renderCart();
+          toast(`${line.name} added`);
+          if (G) G.fromTo('.cart-btn', { scale: .92 }, { scale: 1, duration: .5, ease: 'elastic.out(1,.4)' });
+        });
+        return;
+      }
+    }
     const it = cart.get(key) || { name, detail, qty: 0 };
     it.qty++; it.sent = false;
     cart.set(key, it);
@@ -308,14 +336,16 @@
   }
 
   function renderCart() {
+    if (sqOn()) return renderSquareCart();
     const items = [...cart.entries()];
     const n = items.reduce((s, [, i]) => s + i.qty, 0);
-    const linked = items.filter(([k]) => CA_ITEM[k]);
+    const linked = items.filter(([k]) => CA_ITEM[caKey(k)]);
     const sent = linked.filter(([, i]) => i.sent).length;
     countEl.hidden = !n;
     countEl.textContent = n;
     $('[data-cart-empty]').hidden = !!n;
     handoff.hidden = !n;
+    sqBox.hidden = sqDone.hidden = true;
     progressEl.textContent = !linked.length ? 'Nothing here is on Cash App yet. Order at the counter.'
       : sent === linked.length ? 'All set. Open your Cash App cart to pay.'
       : `${sent} of ${linked.length} added on Cash App`;
@@ -325,23 +355,109 @@
       <li class="${i.sent ? 'sent' : ''}">
         <span class="step" aria-hidden="true">${i.sent ? '✓' : n + 1}</span>
         <span class="nm">${esc(i.name)}</span>
-        <span class="qty">
-          <button type="button" data-dec="${esc(k)}" aria-label="One fewer ${esc(i.name)}">−</button>
-          <output aria-label="Quantity">${i.qty}</output>
-          <button type="button" data-inc="${esc(k)}" aria-label="One more ${esc(i.name)}">+</button>
-        </span>
-        ${i.detail ? `<span class="dt">${esc(i.detail)}</span>` : ''}
-        ${CA_ITEM[k]
-          ? `<a class="ca-add" href="${CA}/item/${CA_ITEM[k]}" target="${CA_TAB}" data-send="${esc(k)}">
+        ${qtyHtml(k, i)}
+        ${i.detail ? `<span class="dt">${esc(i.detail)}${i.variationId ? ' (pick these on Cash App)' : ''}</span>` : ''}
+        ${CA_ITEM[caKey(k)]
+          ? `<a class="ca-add" href="${CA}/item/${CA_ITEM[caKey(k)]}" target="${CA_TAB}" data-send="${esc(k)}">
                <span>${i.sent ? 'Added on Cash App' : 'Add on Cash App'}</span>${i.qty > 1 ? `<small>Set quantity to ${i.qty}</small>` : ''}
              </a>`
-          : `<span class="ca-counter">${k.startsWith('build:') ? 'Custom halves are made at the counter. Show this list when you order.' : 'Not on AGIIT’s Cash App menu. Order this one at the counter.'}</span>`}
+          : `<span class="ca-counter">${counterNote(k)}</span>`}
       </li>`).join('');
     save();
   }
+  const qtyHtml = (k, i) => `<span class="qty">
+          <button type="button" data-dec="${esc(k)}" aria-label="One fewer ${esc(i.name)}">−</button>
+          <output aria-label="Quantity">${i.qty}</output>
+          <button type="button" data-inc="${esc(k)}" aria-label="One more ${esc(i.name)}">+</button>
+        </span>`;
+  const counterNote = k => k.startsWith('build:') ? 'Custom halves are made at the counter. Show this list when you order.' : 'Not on AGIIT’s online menu. Order this one at the counter.';
+
+  // Square mode: prices on every line, sold-out lines flagged, then pickup details and payment.
+  function renderSquareCart() {
+    const items = [...cart.entries()];
+    const n = items.reduce((s, [, i]) => s + i.qty, 0);
+    countEl.hidden = !n;
+    countEl.textContent = n;
+    $('[data-cart-empty]').hidden = !!n;
+    handoff.hidden = true;
+    if (n) sqDone.hidden = true;
+    const payable = [], problems = [];
+    cartEl.innerHTML = items.map(([k, i]) => {
+      let note = '';
+      if (!i.variationId) {
+        // Saved before online checkout, or not on the Square menu: re-pick options or order at the counter.
+        const st = SQ.state(caKey(k));
+        note = st === 'ok' ? `<button type="button" class="sq-repick" data-repick="${esc(k)}">Choose options to pay online</button>`
+          : st === 'sold' ? '<span class="ca-counter sold">Sold out right now. Remove it to pay.</span>'
+          : `<span class="ca-counter">${counterNote(k)}</span>`;
+        if (st === 'ok' || st === 'sold') problems.push(k);
+      } else {
+        const st = SQ.lineState(i);
+        if (st === 'ok') payable.push(i);
+        else { problems.push(k); note = `<span class="ca-counter sold">${st === 'sold' ? 'Sold out right now. Remove it to pay.' : 'No longer on the menu. Remove it to pay.'}</span>`; }
+      }
+      return `<li class="sq-line${note.includes('sold') ? ' is-sold' : ''}">
+        <span class="nm">${esc(i.name)}</span>
+        ${qtyHtml(k, i)}
+        ${i.detail ? `<span class="dt">${esc(i.detail)}</span>` : ''}
+        ${i.unit ? `<span class="pr">${money(i.unit * i.qty)}</span>` : ''}
+        ${note}
+      </li>`;
+    }).join('');
+    save();
+    const sig = JSON.stringify(payable.map(l => [l.variationId, l.modifierIds, l.qty])) + problems.join();
+    if (sig === paySig && payView) return;
+    paySig = sig;
+    payView?.destroy();
+    payView = null;
+    sqBox.hidden = !n;
+    if (!n) return;
+    if (!SQ.open) { sqBox.innerHTML = `<p class="sq-note">AGIIT is closed right now, so online orders are paused. ${esc(SQ.hoursNote)}</p>`; return; }
+    if (problems.length) { sqBox.innerHTML = '<p class="sq-note">Fix the items marked above to pay online.</p>'; return; }
+    if (!payable.length) { sqBox.innerHTML = '<p class="sq-note">Nothing here can be paid online. Order at the counter.</p>'; return; }
+    sqBox.innerHTML = '';
+    if (SQ.test) sqBox.insertAdjacentHTML('beforeend', '<p class="sq-test">Test mode · no real charges</p>');
+    const holder = document.createElement('div');
+    sqBox.appendChild(holder);
+    payView = SQ.checkout(holder, payable, {
+      onPaid: showPaid,
+      onCartProblem: msg => { toast(msg); SQ.reload().then(() => { markMenu(); paySig = ''; renderCart(); }); },
+    });
+  }
+
+  function showPaid(r) {
+    // Keep counter-only items (custom halves) so they can still be shown at the counter.
+    [...cart.keys()].forEach(k => { if (cart.get(k).variationId) cart.delete(k); });
+    paySig = ''; payView = null;
+    renderCart();
+    sqBox.hidden = true;
+    sqDone.hidden = false;
+    $('[data-done-ticket]', sqDone).textContent = '#' + r.ticket;
+    $('[data-done-name]', sqDone).textContent = r.person.name;
+    $('[data-done-total]', sqDone).textContent = money(r.total);
+    const rc = $('[data-done-receipt]', sqDone);
+    rc.hidden = !r.receiptUrl;
+    if (r.receiptUrl) rc.href = r.receiptUrl;
+    $('[data-cart-empty]').hidden = true;
+    $('h3', sqDone).focus();
+  }
+
   cartEl.addEventListener('click', e => {
     const send = e.target.closest('[data-send]')?.dataset.send;
     if (send) { cart.get(send).sent = true; setTimeout(renderCart, 0); return; } // let the link open first
+    const re = e.target.closest('[data-repick]')?.dataset.repick;
+    if (re) {
+      const old = cart.get(re);
+      SQ.choose(caKey(re)).then(line => {
+        if (!line) return;
+        cart.delete(re);
+        const it = cart.get(line.key) || { ...line, qty: 0 };
+        it.qty += old.qty;
+        cart.set(line.key, it);
+        renderCart();
+      });
+      return;
+    }
     const inc = e.target.closest('[data-inc]')?.dataset.inc;
     const dec = e.target.closest('[data-dec]')?.dataset.dec;
     const k = inc || dec;
@@ -353,7 +469,39 @@
     renderCart();
   });
   $('[data-clear-order]').addEventListener('click', () => { cart.clear(); renderCart(); $('[data-close]', drawer).focus(); });
+  $('[data-done-close]').addEventListener('click', () => closeDrawer());
   renderCart();
+
+  // Once the live menu is in: link site items to Square, show live prices and what's sold out.
+  const SQ_NAME = { ...MENU, btb: 'B.T.B. (Basil Tomato Bagel)', ham: 'Ham Bagel', persimmon: 'Sweet Persimmon Bagel', tuna: 'Jalapino Egg Tuna Bagel', eggtuna: 'Egg Tuna Bagel', caprese: 'Caprese Bagel', passion: 'Pashionfruit Green Tea' };
+  const caId = t => { try { return (atob(t.slice(5).replace(/-/g, '+').replace(/_/g, '/')).match(/[A-Z0-9]{24}/) || [])[0]; } catch (e) { return null; } };
+  SQ.onReady(async () => {
+    if (!sqOn()) { renderCart(); return; }
+    await SQ.link(Object.fromEntries(Object.keys(MENU).map(k => [k, { id: CA_ITEM[k] && caId(CA_ITEM[k]), name: SQ_NAME[k] }])));
+    $('.concept-bar').textContent = 'Unofficial concept by Lumera Creative · Not AGIIT’s website · Orders are paid here and go to AGIIT’s Square';
+    const curb = $$('.curb').find(p => p.textContent.startsWith('Order ahead'));
+    if (curb) curb.innerHTML = '<strong>Order ahead:</strong> pay here and your order goes straight to AGIIT’s counter. Pick it up at 3956 W 6th St.';
+    markMenu();
+    renderCart();
+    if (SQ.pendingPayment() && cart.size) openDrawer(); // back from approving in the Cash App app
+  });
+  function markMenu() {
+    $$('[data-order]').forEach(b => {
+      const sold = SQ.state(b.dataset.order) === 'sold';
+      b.dataset.label ??= b.textContent;
+      b.disabled = sold;
+      b.textContent = sold ? 'Sold out' : b.dataset.label;
+    });
+    shelfCups.forEach(c => {
+      const k = c.dataset.sip;
+      const st = SQ.state(k);
+      c.classList.toggle('sold', st === 'sold');
+      const p = SQ.priceLabel(k);
+      if (p) $('b', c).textContent = p;
+    });
+    syncSipAdd();
+    $('.sip-fine').firstChild.textContent = 'Prices and sold-out items are live from AGIIT’s Square menu; a + means extras cost more. ';
+  }
 
   $$('[data-order]').forEach(b => b.addEventListener('click', () => addToCart(b.dataset.order, MENU[b.dataset.order])));
   btnAdd.addEventListener('click', () => {
@@ -375,8 +523,9 @@
       score[d] = (score[d] || 0) + w;
       if (!why[d] || w > why[d].w) why[d] = { w, id };
     }));
-    const top = Object.keys(score).sort((a, b) => score[b] - score[a]).slice(0, 3);
-    while (top.length < 3) { const d = ['doyou', 'matcha', 'krice'].find(x => !top.includes(x)); top.push(d); }
+    const can = d => SQ.state(d) !== 'sold';
+    const top = Object.keys(score).filter(can).sort((a, b) => score[b] - score[a]).slice(0, 3);
+    while (top.length < 3) { const d = ['doyou', 'matcha', 'krice', 'latte', 'americano', 'housecoffee'].find(x => !top.includes(x) && can(x)); if (!d) break; top.push(d); }
     return top.map(d => ({ d, with: why[d] ? (ING[why[d].id].short || ING[why[d].id].name).toLowerCase() : null }));
   }
   function showPairing(ids) {
@@ -511,6 +660,7 @@
       $('[data-sip-price]').textContent = d.price;
       $('[data-sip-desc]').textContent = d.desc;
       $('[data-sip-pair]').textContent = 'the ' + PRESETS[d.pair].name;
+      syncSipAdd();
     };
     if (!G) return swap();
     G.timeline()
@@ -520,6 +670,14 @@
       .fromTo(sipCup, { x: 60 * dir, y: 30, rotation: 8 * dir, opacity: 0 }, { x: 0, y: 0, rotation: 0, opacity: 1, duration: .6, ease: 'back.out(1.5)' })
       .fromTo('[data-sip-word]', { xPercent: -50 + 6 * dir, opacity: 0 }, { xPercent: -50, opacity: 1, duration: .6, ease: 'power3.out' }, '<')
       .to('.sip-info > *', { opacity: 1, y: 0, duration: .35, stagger: .04, ease: 'power3.out' }, '<.1');
+  }
+  function syncSipAdd() {
+    const b = $('[data-sip-add]');
+    const sold = SQ.state(sipKey) === 'sold';
+    b.disabled = sold;
+    b.textContent = sold ? 'Sold out right now' : 'Add to order';
+    const p = SQ.priceLabel?.(sipKey);
+    $('[data-sip-price]').textContent = p || DRINKS[sipKey].price;
   }
   const warmed = new Set();
   const warm = k => { if (warmed.has(k)) return; warmed.add(k); const im = new Image(); im.src = `img/drink/${k}.webp`; };

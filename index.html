@@ -8,6 +8,8 @@
 <meta name="claude:search" content="Unofficial website concept for a Koreatown bagel, coffee and matcha cafe. Visitors build an open-faced half bagel by tapping ingredients that fly onto the plate, browse the house halves and color-shifting drinks, and send their order to AGIIT’s Cash App with drink pairings. Minimal paper-white design with large type and photographic food cutouts.">
 <meta name="description" content="Unofficial website concept for AGIIT., a bagel, coffee and matcha cafe at 3956 W 6th St, Koreatown, Los Angeles.">
 <meta name="theme-color" content="#f6f5f1">
+<!-- Online checkout: the URL of the checkout Worker (checkout/worker.js). Empty = send orders to AGIIT's Cash App instead. -->
+<meta name="agiit-checkout" content="">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -364,6 +366,14 @@
     <a class="cashapp-go wide" data-pay href="https://cash.app/$agiitla" target="agiit-cashapp">Open my Cash App cart to pay</a>
     <p class="fine">Cash App handles pickup time, payment and your receipt. Prices there are final. <button type="button" class="linkish" data-clear-order>Clear this list</button></p>
   </div>
+  <div class="sq" data-sq hidden></div>
+  <div class="sq-done" data-sq-done hidden>
+    <p class="sq-done-kicker">Order in</p>
+    <h3 tabindex="-1"><span data-done-ticket></span> for <span data-done-name></span></h3>
+    <p>AGIIT has it on their Square now. Pick it up at the counter, 3956 W 6th St, in about 10 minutes. Paid <b data-done-total></b>.</p>
+    <a class="btn line full" data-done-receipt href="#" target="_blank" rel="noopener" hidden>View receipt</a>
+    <button class="btn ink full" type="button" data-done-close>Done</button>
+  </div>
 </aside>
 
 <!-- WALK-IN STUB -->
@@ -384,6 +394,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script src="checkout.js" defer></script>
 <script src="app.js" defer></script>
 <script src="popup.js" defer></script>
 </body>
